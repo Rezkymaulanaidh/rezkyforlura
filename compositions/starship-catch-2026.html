@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Ditangkap Menara — SpaceX, Ship 42 &amp; Mechazilla (2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url("assets/runtime/motionmaxxing/fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#1d1d1d;--ink:#fff;--soft:#bebebe;--mute:#767676;--line:#343434;--panel:#242424;--accent:#8529b0;--accent2:#b066da;--accent3:#d8b6ec;--warn:#d8a24a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1100px 700px at 72% 12%,rgba(133,41,176,.16),transparent 60%),radial-gradient(900px 620px at 12% 82%,rgba(133,41,176,.08),transparent 65%),var(--bg)}
+#bg-grid{position:absolute;inset:-40px;z-index:0;opacity:.38;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px}
+#stars{position:absolute;inset:-10%;z-index:0;opacity:.5;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.45) 0 1px,transparent 1.4px),radial-gradient(circle at 45% 80%,rgba(176,102,218,.55) 0 1px,transparent 1.5px);background-size:340px 280px,420px 360px,510px 410px}
+#ambient{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(48px);opacity:.34}
+#orb-a{width:620px;height:620px;left:-160px;top:420px;background:#5a1778}
+#orb-b{width:700px;height:700px;right:-180px;top:-220px;background:#3a0f51}
+#orb-c{width:420px;height:420px;left:720px;bottom:-240px;background:#6f2494;opacity:.18}
+#noise{position:absolute;inset:0;z-index:70;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+.scene{position:absolute;inset:0;overflow:hidden;z-index:10}
+.wrap{position:absolute;left:150px;right:150px;top:100px;bottom:100px}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--accent2);font-size:18px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow:before{content:"";display:block;width:44px;height:2px;background:var(--accent);box-shadow:0 0 16px rgba(176,102,218,.7)}
+h1,h2,h3,p{margin:0}
+h1{font-size:132px;line-height:.87;letter-spacing:-.06em;font-weight:860}
+h2{font-size:74px;line-height:.99;letter-spacing:-.05em;font-weight:830;max-width:1240px}
+h3{font-size:24px;line-height:1.2;font-weight:720;letter-spacing:-.02em}
+.sub{font-size:28px;line-height:1.36;color:var(--soft);font-weight:420}
+.small{font-size:18px;line-height:1.45;color:var(--mute)}
+.accent{color:var(--accent2)}
+.accent3{color:var(--accent3)}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.photo{position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#111}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.06);transform-origin:50% 50%}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.02) 40%,rgba(17,17,17,.78));pointer-events:none}
+.photo .ptag{position:absolute;left:18px;bottom:16px;z-index:2;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.corner{position:absolute;width:26px;height:26px;border-color:var(--accent2);border-style:solid;z-index:3;opacity:.9}
+.corner.tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.corner.tr{right:-1px;top:-1px;border-width:2px 2px 0 0}.corner.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px}.corner.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.chiprow{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.17);background:rgba(36,36,36,.72);border-radius:999px;padding:11px 18px;font-size:17px;color:var(--soft);white-space:nowrap}
+.chip b{color:#fff;font-weight:720}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.note{border-left:2px solid var(--accent);padding-left:18px;color:var(--soft);font-size:20px;line-height:1.4}
+.card{position:absolute;border:1px solid var(--line);background:linear-gradient(160deg,rgba(42,42,42,.92),rgba(29,29,29,.94));border-radius:14px;padding:22px 24px;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.kpi{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.lbl{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.veil{position:absolute;inset:0;background:radial-gradient(900px 600px at 75% 30%,rgba(29,29,29,0) 20%,rgba(29,29,29,.6) 100%);pointer-events:none}
+.scan{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(216,182,236,.7),transparent);box-shadow:0 0 22px rgba(176,102,218,.5);z-index:4}
+.big-year{position:absolute;right:30px;top:20px;font-size:300px;line-height:1;font-weight:850;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);z-index:0}
+.line{position:absolute;background:linear-gradient(90deg,var(--accent),transparent);height:1px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:14px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.15);color:var(--soft);background:rgba(255,255,255,.04)}
+.badge.ok{border-color:rgba(176,102,218,.6);color:var(--accent3);background:rgba(133,41,176,.16)}
+.badge.bad{border-color:rgba(216,162,74,.45);color:#e7c48d;background:rgba(216,162,74,.08)}
+#wm{position:absolute;left:40px;top:40px;width:95px;height:44px;z-index:60}
+#wm img{width:100%;height:100%;object-fit:contain;display:block}
+#progress{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:61;background:rgba(255,255,255,.07)}
+#progress-line{height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 18px rgba(176,102,218,.5)}
+/* S1 */
+.s1-copy{position:absolute;left:0;top:150px;bottom:0;width:830px;z-index:3}
+#s1-h1{margin-top:28px;text-shadow:0 20px 70px rgba(0,0,0,.5)}
+#s1-sub{margin-top:26px;max-width:640px}
+#s1-chips{margin-top:30px;max-width:700px}
+#s1-note{margin-top:44px;max-width:540px}
+.s1-photo{left:1020px;top:110px;width:700px;height:810px;z-index:2;border-radius:10px}
+.s1-photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(29,29,29,.8),transparent 35%)}
+#s1-frame{position:absolute;left:990px;top:80px;width:760px;height:870px;border:1px solid rgba(255,255,255,.1);z-index:1;border-radius:14px}
+#s1-orbit{position:absolute;right:-130px;top:-170px;width:1080px;height:1080px;z-index:0;opacity:.75}
+#s1-scan{left:1020px;top:110px;bottom:160px}
+#s1-strip{position:absolute;left:0;bottom:0;width:830px;display:flex;gap:34px;border-top:1px solid var(--line);padding-top:18px}
+#s1-strip>div{flex:1;min-width:0}
+#s1-strip .k{font-size:13px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+#s1-strip .v{font-size:19px;color:#fff;margin-top:4px;font-weight:650}
+#s1-credit{position:absolute;left:1020px;bottom:96px;font-size:13px;color:rgba(255,255,255,.4);z-index:4;letter-spacing:.06em}
+/* S2 */
+#s2-h2{margin-top:22px;width:900px}
+#s2-lead{position:absolute;right:0;top:176px;width:440px;color:var(--soft);font-size:21px;line-height:1.5}
+#s2-timeline{position:absolute;left:0;right:0;top:430px;display:flex;gap:18px;z-index:3}
+#s2-timeline .tl-line{position:absolute;left:0;right:0;top:39px;height:1px;background:var(--line)}
+#s2-timeline .tl-line i{display:block;height:1px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:0 50%}
+.tl-item{position:relative;flex:1;min-height:270px;border:1px solid var(--line);border-radius:12px;background:rgba(36,36,36,.78);padding:70px 20px 20px}
+.tl-item:before{content:"";position:absolute;left:20px;top:33px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent2);box-shadow:0 0 0 6px rgba(133,41,176,.14)}
+.tl-date{position:absolute;left:20px;top:14px;font-size:13px;letter-spacing:.16em;color:var(--accent2);font-weight:750}
+.tl-item b{display:block;font-size:23px;letter-spacing:-.02em;margin-bottom:9px}
+.tl-item p{font-size:16px;line-height:1.4;color:var(--soft);min-height:46px}
+.tl-item .badge{margin-top:14px}
+#s2-orbit{position:absolute;right:-80px;bottom:-180px;width:650px;height:650px;opacity:.35;z-index:0}
+/* S3 */
+#s3-h2{margin-top:18px;width:900px}
+#s3-rocket{position:absolute;left:0;top:270px;width:520px;height:700px;z-index:3}
+#s3-tower-photo{left:1130px;top:130px;width:520px;height:760px;border-radius:10px}
+#s3-tower-ruler{position:absolute;left:1070px;top:130px;width:40px;height:760px;z-index:3;border-left:1px solid rgba(176,102,218,.6)}
+#s3-tower-ruler:before,#s3-tower-ruler:after{content:"";position:absolute;left:-7px;width:14px;height:1px;background:var(--accent2)}
+#s3-tower-ruler:before{top:0}#s3-tower-ruler:after{bottom:0}
+#s3-tower-ruler span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:14px;letter-spacing:.12em;color:var(--accent3);white-space:nowrap}
+#s3-stats{position:absolute;left:600px;top:780px;width:470px;display:flex;gap:12px}
+#s3-stats .card{position:relative;flex:1;padding:16px 16px 14px}
+#s3-stats .kpi{font-size:28px}
+#s3-caption{position:absolute;left:1130px;bottom:96px;width:520px;color:var(--mute);font-size:14px;line-height:1.45}
+#s3-label-a,#s3-label-b,#s3-label-c{position:absolute;font-size:15px;color:var(--soft);z-index:4}
+#s3-label-a{left:540px;top:330px}#s3-label-b{left:540px;top:510px}#s3-label-c{left:540px;top:700px}
+#s3-label-a b,#s3-label-b b,#s3-label-c b{display:block;color:#fff;font-size:18px;margin-bottom:3px}
+/* S4 */
+#s4-h2{margin-top:16px;width:760px}
+#s4-sub{position:absolute;left:0;top:320px;width:490px;color:var(--soft);font-size:20px;line-height:1.5}
+#s4-diagram{position:absolute;left:560px;top:110px;width:760px;height:850px;z-index:3}
+#s4-photo{left:1370px;top:180px;width:360px;height:620px;border-radius:8px}
+#s4-labels{position:absolute;left:560px;top:130px;width:760px;height:820px;z-index:4;pointer-events:none}
+#s4-labels .lab{position:absolute;font-size:15px;line-height:1.25;color:var(--soft)}
+#s4-labels .lab b{display:block;color:#fff;font-size:17px;font-weight:680;margin-bottom:2px}
+#s4-labels .lab:after{display:none}
+#s4-l1{left:20px;top:170px}
+#s4-l2{left:20px;top:590px}
+#s4-l3{right:10px;top:235px;text-align:right}
+#s4-l4{right:10px;top:500px;text-align:right}
+#s4-l5{left:20px;bottom:0}
+/* S5 */
+#s5-h2{margin-top:16px;width:800px}
+#s5-sub{position:absolute;left:0;top:345px;width:500px;color:var(--soft);font-size:21px;line-height:1.5}
+#s5-facts{position:absolute;left:0;top:650px;width:590px;display:flex;gap:12px}
+#s5-facts .card{position:relative;flex:1;padding:18px 16px}
+#s5-facts .kpi{font-size:34px}
+#s5-diagram{position:absolute;left:520px;top:105px;width:850px;height:850px;z-index:3}
+#s5-photo{left:1430px;top:150px;width:310px;height:470px;border-radius:8px}
+#s5-warn{position:absolute;left:1430px;top:650px;width:310px;font-size:17px;line-height:1.45;color:var(--soft);border-left:2px solid var(--warn);padding-left:16px}
+#s5-warn b{color:#e7c48d}
+/* S6 */
+#s6-h2{margin-top:16px;width:980px}
+#s6-lead{position:absolute;left:0;top:360px;width:660px;color:var(--soft);font-size:21px;line-height:1.5}
+#s6-diagram{position:absolute;left:740px;top:120px;width:1000px;height:800px;z-index:2}
+#s6-photo{left:0;top:575px;width:310px;height:350px;border-radius:8px}
+#s6-steps{position:absolute;left:350px;top:605px;width:650px;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:3}
+#s6-steps .card{position:relative;padding:14px 16px;border-radius:10px}
+#s6-steps .n{font-size:12px;color:var(--accent2);letter-spacing:.14em;font-weight:750}
+#s6-steps b{display:block;font-size:18px;margin-top:2px}
+#s6-steps p{font-size:14px;color:var(--soft);line-height:1.35;margin-top:3px}
+/* S7 */
+#s7-h2{margin-top:16px;width:980px}
+#s7-stats{position:absolute;left:0;top:330px;display:flex;gap:12px;z-index:3}
+#s7-stats .card{position:relative;padding:16px 20px;min-width:230px}
+#s7-stats .kpi{font-size:36px}
+#s7-ring{position:absolute;left:0;top:480px;width:350px;height:350px;z-index:3}
+#s7-steps{position:absolute;left:400px;top:500px;width:960px;display:flex;align-items:center;gap:9px;z-index:3}
+#s7-steps .eng{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(36,36,36,.8);padding:16px 8px;text-align:center}
+#s7-steps .eng .big{font-size:56px;font-weight:820;line-height:1;letter-spacing:-.05em}
+#s7-steps .eng .sm{font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:6px;line-height:1.3;white-space:nowrap}
+#s7-steps .arr{font-size:28px;color:var(--accent2)}
+#s7-photo{left:1420px;top:150px;width:320px;height:500px;border-radius:8px}
+#s7-checks{position:absolute;left:400px;top:705px;width:960px;display:flex;gap:14px;z-index:3}
+#s7-checks .ck{flex:1;border-left:2px solid var(--accent);padding-left:12px}
+#s7-checks b{display:block;font-size:16px}
+#s7-checks span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:3px}
+#s7-credit{position:absolute;left:1420px;top:665px;width:320px;font-size:13px;color:var(--mute);line-height:1.4}
+/* S8 */
+#s8-h2{margin-top:16px;width:1100px}
+#s8-compare{position:absolute;left:0;top:340px;width:860px;height:500px;z-index:2}
+#s8-reasons{position:absolute;left:900px;top:340px;width:560px;display:flex;flex-direction:column;gap:12px;z-index:3}
+#s8-reasons .card{position:relative;padding:18px 20px 18px 74px;border-radius:12px}
+#s8-reasons .rnum{position:absolute;left:20px;top:18px;font-size:28px;font-weight:820;color:var(--accent2)}
+#s8-reasons b{display:block;font-size:21px;margin-bottom:3px}
+#s8-reasons p{font-size:16px;color:var(--soft);line-height:1.4}
+#s8-caveat{position:absolute;left:0;bottom:8px;width:840px;font-size:18px;line-height:1.4;color:var(--soft);border-left:2px solid var(--warn);padding-left:16px}
+#s8-photo{left:1510px;top:150px;width:230px;height:720px;border-radius:8px}
+#s8-photo img{object-position:50% 35%}
+/* S9 */
+#s9-h2{margin-top:16px;width:1150px}
+#s9-dash{position:absolute;left:0;top:390px;width:660px;z-index:3}
+#s9-dash .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#s9-dash .dh .lbl{margin:0}
+.s9-row{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;background:rgba(36,36,36,.78);padding:13px 16px;margin-bottom:9px;font-size:18px;color:var(--soft)}
+.s9-row .led{width:10px;height:10px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2);flex:none}
+.s9-row .val{margin-left:auto;font-size:13px;letter-spacing:.12em;color:var(--mute)}
+.s9-row.warn{border-color:rgba(216,162,74,.55);background:rgba(216,162,74,.07);color:#f0d4a7}
+.s9-row.warn .led{background:var(--warn);box-shadow:0 0 14px var(--warn)}
+.s9-row.warn .val{color:#e7c48d}
+#s9-banner{display:flex;align-items:center;gap:12px;border:1px solid rgba(216,162,74,.6);background:rgba(216,162,74,.09);border-radius:10px;padding:13px 16px;margin-top:14px;font-size:16px;color:#f0d4a7}
+#s9-banner b{letter-spacing:.08em}
+#s9-map{position:absolute;left:710px;top:345px;width:690px;height:540px;z-index:2}
+#s9-photo{left:1450px;top:130px;width:280px;height:430px;border-radius:8px}
+#s9-photo img{object-position:50% 60%}
+/* S10 */
+#s10-h2{margin-top:16px;width:1200px}
+#s10-cards{position:absolute;left:0;right:0;top:330px;display:flex;gap:14px;z-index:3}
+#s10-cards .card{position:relative;flex:1;padding:18px 20px;min-height:250px}
+#s10-cards .fl{font-size:13px;letter-spacing:.14em;color:var(--accent2);font-weight:750}
+#s10-cards b{display:block;font-size:23px;margin-top:3px;letter-spacing:-.02em}
+#s10-cards p{font-size:15px;line-height:1.4;color:var(--soft);margin-top:8px}
+#s10-cards .badge{margin-top:10px;margin-right:6px}
+#s10-photo{left:0;top:640px;width:660px;height:290px;border-radius:10px}
+#s10-photo img{object-position:50% 45%}
+#s10-bottom{position:absolute;left:710px;top:650px;width:1000px;z-index:3}
+#s10-bottom .q{font-size:25px;line-height:1.32;color:var(--soft);border-left:2px solid var(--accent);padding-left:18px}
+#s10-bottom .q b{color:#fff}
+#s10-full{display:inline-flex;align-items:center;gap:10px;margin-top:20px;border:1px solid rgba(216,162,74,.55);background:rgba(216,162,74,.08);border-radius:999px;padding:11px 18px;font-size:16px;color:#e7c48d;letter-spacing:.06em}
+#s10-full i{width:9px;height:9px;border-radius:50%;background:var(--warn);display:block}
+/* S11 */
+#s11-h2{margin-top:16px;width:1020px}
+#s11-card{position:absolute;left:0;top:390px;width:530px;z-index:3}
+#s11-card .date{font-size:46px;font-weight:830;letter-spacing:-.045em;line-height:1}
+#s11-card .utc{font-size:20px;color:var(--accent3);margin-top:8px}
+#s11-card .meta{display:flex;gap:10px;margin-top:22px}
+#s11-card .meta .card{position:relative;flex:1;padding:15px 14px}
+#s11-card .meta .k{font-size:12px;color:var(--mute);letter-spacing:.13em;text-transform:uppercase}
+#s11-card .meta .v{font-size:21px;font-weight:750;margin-top:3px}
+#s11-note{font-size:17px;line-height:1.45;color:var(--soft);margin-top:18px;border-left:2px solid var(--accent);padding-left:14px}
+#s11-converge{position:absolute;left:540px;top:95px;width:1080px;height:680px;z-index:2}
+#s11-photo{left:0;top:780px;width:530px;height:140px;border-radius:8px}
+#s11-photo img{object-position:50% 50%}
+#s11-close{position:absolute;left:600px;top:760px;width:990px;z-index:3}
+#s11-close .c1{font-size:29px;line-height:1.28;letter-spacing:-.02em;font-weight:650;color:#fff}
+#s11-close .c2{font-size:17px;color:var(--soft);margin-top:9px;line-height:1.4}
+#s11-close .c2 b{color:var(--accent3)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="starship-catch-2026" data-width="1920" data-height="1080" data-fps="60" data-duration="481">
+  <div id="bg-grid"></div>
+  <div id="stars"></div>
+  <div id="ambient"><div class="orb" id="orb-a"></div><div class="orb" id="orb-b"></div><div class="orb" id="orb-c"></div></div>
+  <div id="noise"></div>
+
+  <!-- S1 -->
+  <section id="s1" class="scene clip" data-start="0" data-duration="40" data-track-index="1">
+    <div class="veil"></div>
+    <svg id="s1-orbit" viewBox="0 0 1080 1080" fill="none" aria-hidden="true">
+      <circle cx="540" cy="540" r="360" stroke="#8529b0" stroke-opacity=".18" stroke-width="1"/>
+      <circle cx="540" cy="540" r="470" stroke="#b066da" stroke-opacity=".12" stroke-width="1"/>
+      <path d="M80 690 C310 260 760 220 1000 430" stroke="#b066da" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="7 11"/>
+      <circle cx="1000" cy="430" r="5" fill="#d8b6ec"/>
+    </svg>
+    <div class="wrap">
+      <div class="s1-copy">
+        <div id="s1-eyebrow" class="eyebrow">RFL · SAINS &amp; TEKNOLOGI</div>
+        <h1 id="s1-h1">DITANGKAP<br><span class="accent">MENARA</span></h1>
+        <div id="s1-sub" class="sub">Ship 42 pulang dari orbit.<br><span class="accent3">14 November 2026.</span></div>
+        <div id="s1-chips" class="chiprow">
+          <div class="chip"><span class="dot"></span><b>22 jam 32 menit</b></div>
+          <div class="chip"><span class="dot"></span><b>26</b> Starlink V3</div>
+          <div class="chip"><span class="dot"></span><b>Catch pertama</b> dari orbit</div>
+        </div>
+        <div id="s1-note" class="note">Booster 22 hilang.<br>Ini bukan akhir yang sederhana.</div>
+        <div id="s1-strip">
+          <div><div class="k">Misi</div><div class="v">Flight 15</div></div>
+          <div><div class="k">Lokasi</div><div class="v">Starbase, Texas</div></div>
+          <div><div class="k">Momen</div><div class="v mono">T+22:32:34</div></div>
+        </div>
+      </div>
+      <div id="s1-frame"></div>
+      <div class="photo s1-photo" id="s1-photo">
+        <img class="drift" src="assets/images/stock/starship-booster-catch.jpg" alt="Super Heavy mendekati menara Starbase">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="ptag">Arsip / ilustrasi</div>
+      </div>
+      <div class="scan" id="s1-scan"></div>
+      <div id="s1-credit">Foto: Steve Jurvetson · CC BY 2.0 · bukan rekaman Ship 42</div>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section id="s2" class="scene clip" data-start="40" data-duration="35" data-track-index="1">
+    <div class="veil"></div>
+    <div class="big-year">2026</div>
+    <div class="wrap">
+      <div id="s2-eyebrow" class="eyebrow">2026 / TITIK BALIK</div>
+      <h2 id="s2-h2">Dari laut...<br><span class="accent">ke lengan menara.</span></h2>
+      <div id="s2-lead">Sebelum November, tahap atas Starship selalu berakhir di air. Flight 15 mengubah itu — dan menangkap dari orbit jauh lebih sulit.</div>
+      <div id="s2-timeline">
+        <div class="tl-line"><i id="s2-line"></i></div>
+        <div class="tl-item" id="s2-i1"><span class="tl-date">MEI</span><b>Block 3</b><p>Raptor 3 + Pad 2 terbang perdana.</p><span class="badge bad">booster ✕</span></div>
+        <div class="tl-item" id="s2-i2"><span class="tl-date">JULI</span><b>Starlink V3</b><p>Starship mulai menerbangkan satelit V3.</p><span class="badge bad">booster ✕</span></div>
+        <div class="tl-item" id="s2-i3"><span class="tl-date">SEPTEMBER</span><b>Orbit pertama</b><p>Flight 14: 26 satelit, Ship ke Pasifik.</p><span class="badge ok">orbit ✓</span></div>
+        <div class="tl-item" id="s2-i4"><span class="tl-date">NOVEMBER</span><b>Ship 42</b><p>Tahap atas ditangkap dari orbit.</p><span class="badge ok">catch ✓</span></div>
+      </div>
+      <svg id="s2-orbit" viewBox="0 0 650 650" fill="none" aria-hidden="true">
+        <circle cx="325" cy="325" r="230" stroke="#8529b0" stroke-opacity=".3"/>
+        <path d="M40 480 C170 120 520 80 620 330" stroke="#b066da" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="6 10"/>
+        <circle cx="620" cy="330" r="5" fill="#d8b6ec"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section id="s3" class="scene clip" data-start="75" data-duration="40.25" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s3-eyebrow" class="eyebrow">ANATOMI / 124 METER</div>
+      <h2 id="s3-h2">Dua tahap.<br><span class="accent">Satu menara.</span></h2>
+      <svg id="s3-rocket" viewBox="0 0 520 700" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#d2d2d2"/><stop offset=".55" stop-color="#f2f2f2"/><stop offset="1" stop-color="#4b4b4b"/></linearGradient>
+          <linearGradient id="g-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b066da"/><stop offset="1" stop-color="#5a1778"/></linearGradient>
+        </defs>
+        <path d="M238 18 C260 52 274 92 274 132 L274 220 L186 220 L186 132 C186 92 200 52 222 18 Z" fill="url(#g-metal)" stroke="#e6e6e6" stroke-opacity=".35"/>
+        <rect x="186" y="220" width="88" height="190" rx="3" fill="url(#g-metal)" stroke="#e6e6e6" stroke-opacity=".28"/>
+        <rect x="184" y="410" width="92" height="230" rx="4" fill="#2c2c2c" stroke="#b066da" stroke-opacity=".65"/>
+        <rect x="184" y="410" width="92" height="8" fill="url(#g-purple)"/>
+        <path d="M176 640 L284 640 L304 680 L156 680 Z" fill="#232323" stroke="#b066da" stroke-opacity=".55"/>
+        <g fill="#b066da"><circle cx="190" cy="656" r="4"/><circle cx="212" cy="656" r="4"/><circle cx="234" cy="656" r="4"/><circle cx="256" cy="656" r="4"/><circle cx="278" cy="656" r="4"/><circle cx="201" cy="670" r="3.5"/><circle cx="223" cy="670" r="3.5"/><circle cx="245" cy="670" r="3.5"/><circle cx="267" cy="670" r="3.5"/></g>
+        <path d="M186 220 L160 232 L160 250 L186 244 Z" fill="#8529b0"/><path d="M274 220 L300 232 L300 250 L274 244 Z" fill="#8529b0"/>
+        <line x1="350" y1="18" x2="350" y2="220" stroke="#b066da" stroke-opacity=".65"/><line x1="340" y1="18" x2="360" y2="18" stroke="#b066da"/><line x1="340" y1="220" x2="360" y2="220" stroke="#b066da"/>
+        <line x1="350" y1="410" x2="350" y2="640" stroke="#b066da" stroke-opacity=".65"/><line x1="340" y1="410" x2="360" y2="410" stroke="#b066da"/><line x1="340" y1="640" x2="360" y2="640" stroke="#b066da"/>
+      </svg>
+      <div id="s3-label-a"><b>Ship</b>±50 m · 6 mesin</div>
+      <div id="s3-label-b"><b>Super Heavy</b>72,3 m · 33 mesin</div>
+      <div id="s3-label-c"><b>Total</b>±124 m</div>
+      <div class="photo" id="s3-tower-photo">
+        <img class="drift" src="assets/images/stock/starship-tower-olm.jpg" alt="Menara Mechazilla dan orbital launch mount">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Starbase · arsip</div>
+      </div>
+      <div id="s3-tower-ruler"><span>±146 m · MECHAZILLA</span></div>
+      <div id="s3-stats">
+        <div class="card"><div class="kpi">80,8</div><div class="lbl">MN dorongan</div></div>
+        <div class="card"><div class="kpi">3.650</div><div class="lbl">ton propelan</div></div>
+        <div class="card"><div class="kpi">9</div><div class="lbl">meter diameter</div></div>
+      </div>
+      <div id="s3-caption">Foto arsip: Jenny Hautmann · CC BY-SA 4.0. Angka adalah spesifikasi Block 3 / Raptor 3.</div>
+    </div>
+  </section>
+
+  <!-- S4 -->
+  <section id="s4" class="scene clip" data-start="115.25" data-duration="32.05" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s4-eyebrow" class="eyebrow">MEKANISME / MECHAZILLA</div>
+      <h2 id="s4-h2">Bukan capit biasa.</h2>
+      <div id="s4-sub">Carriage naik-turun di rel. Winch dan kabel menariknya lewat katrol di puncak. Dua lengan digerakkan hidraulik. Di atas lengan ada track untuk memosisikan roket.</div>
+      <svg id="s4-diagram" viewBox="0 0 760 850" fill="none" aria-hidden="true">
+        <defs><linearGradient id="s4-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#333"/><stop offset=".5" stop-color="#c9c9c9"/><stop offset="1" stop-color="#3b3b3b"/></linearGradient></defs>
+        <rect x="292" y="30" width="42" height="780" fill="#222" stroke="#555"/>
+        <rect x="306" y="30" width="14" height="780" fill="url(#s4-metal)" opacity=".8"/>
+        <rect x="268" y="58" width="90" height="18" rx="4" fill="#8529b0"/>
+        <circle cx="313" cy="67" r="9" fill="#1d1d1d" stroke="#d8b6ec" stroke-width="2"/>
+        <line x1="313" y1="67" x2="313" y2="820" stroke="#b066da" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="8 8" id="s4-cable"/>
+        <rect x="210" y="790" width="206" height="34" rx="6" fill="#2a2a2a" stroke="#b066da" stroke-opacity=".5"/>
+        <circle cx="250" cy="807" r="14" fill="#8529b0"/><circle cx="250" cy="807" r="5" fill="#d8b6ec"/>
+        <text x="276" y="812" fill="#bebebe" font-size="14" font-family="Inter">WINCH</text>
+        <g id="s4-carriage">
+          <rect x="245" y="290" width="136" height="58" rx="8" fill="#2d2d2d" stroke="#b066da" stroke-width="2"/>
+          <rect x="258" y="304" width="110" height="10" rx="5" fill="#8529b0" opacity=".75"/>
+          <g id="s4-arm-l"><rect x="70" y="330" width="190" height="22" rx="6" fill="url(#s4-metal)" stroke="#e6e6e6" stroke-opacity=".25"/><rect x="72" y="332" width="80" height="5" fill="#8529b0" opacity=".6"/></g>
+          <g id="s4-arm-r"><rect x="366" y="330" width="190" height="22" rx="6" fill="url(#s4-metal)" stroke="#e6e6e6" stroke-opacity=".25"/><rect x="476" y="332" width="80" height="5" fill="#8529b0" opacity=".6"/></g>
+          <rect x="196" y="300" width="26" height="36" rx="4" fill="#8529b0" opacity=".8"/>
+          <rect x="404" y="300" width="26" height="36" rx="4" fill="#8529b0" opacity=".8"/>
+          <circle cx="313" cy="319" r="7" fill="#d8b6ec"/>
+        </g>
+        <g stroke="#b066da" stroke-opacity=".5"><line x1="70" y1="356" x2="190" y2="356"/><line x1="436" y1="356" x2="556" y2="356"/></g>
+        <g fill="#b066da"><circle cx="70" cy="356" r="4"/><circle cx="190" cy="356" r="4"/><circle cx="436" cy="356" r="4"/><circle cx="556" cy="356" r="4"/></g>
+        <path d="M245 620 L130 620 L130 760 L245 760" stroke="#b066da" stroke-opacity=".35" stroke-dasharray="5 7"/>
+        <path d="M381 620 L496 620 L496 760 L381 760" stroke="#b066da" stroke-opacity=".35" stroke-dasharray="5 7"/>
+        <text x="90" y="56" fill="#767676" font-size="13" font-family="Inter">KATROL / PUNCAK</text>
+        <text x="438" y="806" fill="#767676" font-size="13" font-family="Inter">KABEL BAJA</text>
+      </svg>
+      <div id="s4-labels">
+        <div class="lab" id="s4-l1"><b>Carriage</b>naik-turun di rel</div>
+        <div class="lab" id="s4-l2"><b>Winch + kabel</b>pengangkat utama</div>
+        <div class="lab" id="s4-l3"><b>Lengan</b>aktuator hidraulik</div>
+        <div class="lab" id="s4-l4"><b>Track</b>menyetel posisi</div>
+        <div class="lab" id="s4-l5"><b>3 fungsi:</b> derek · penyangga · penangkap</div>
+      </div>
+      <div class="photo" id="s4-photo">
+        <img class="drift" src="assets/images/stock/starship-tower-arm.jpg" alt="Detail lengan menara Mechazilla">
+        <div class="ptag">Detail lengan · arsip</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section id="s5" class="scene clip" data-start="147.3" data-duration="41.1" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s5-eyebrow" class="eyebrow">RAPTOR 3 / FULL-FLOW STAGED COMBUSTION</div>
+      <h2 id="s5-h2">Jantungnya<br><span class="accent">di dalam mesin.</span></h2>
+      <div id="s5-sub">Metana cair dan oksigen cair didinginkan di bawah titik didihnya. Dua preburner memisahkan jalur, lalu seluruh gas memutar turbin sebelum dibakar di ruang utama.</div>
+      <div id="s5-facts">
+        <div class="card"><div class="kpi">250</div><div class="lbl">tf · Raptor 3</div></div>
+        <div class="card"><div class="kpi">1.525</div><div class="lbl">kg massa mesin</div></div>
+        <div class="card"><div class="kpi">33×</div><div class="lbl">di Super Heavy</div></div>
+      </div>
+      <svg id="s5-diagram" viewBox="0 0 850 850" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="s5-tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#4a4a4a"/><stop offset="1" stop-color="#242424"/></linearGradient>
+          <linearGradient id="s5-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b6ec"/><stop offset=".45" stop-color="#b066da"/><stop offset="1" stop-color="#8529b0" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect x="44" y="146" width="150" height="210" rx="28" fill="url(#s5-tank)" stroke="#b066da" stroke-opacity=".65"/>
+        <rect x="44" y="492" width="150" height="210" rx="28" fill="url(#s5-tank)" stroke="#d8b6ec" stroke-opacity=".5"/>
+        <text x="119" y="240" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Inter">CH₄</text>
+        <text x="119" y="266" text-anchor="middle" fill="#bebebe" font-size="14" font-family="Inter">metana cair</text>
+        <text x="119" y="588" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Inter">LOX</text>
+        <text x="119" y="614" text-anchor="middle" fill="#bebebe" font-size="14" font-family="Inter">oksigen cair</text>
+        <text x="119" y="392" text-anchor="middle" fill="#767676" font-size="13" font-family="Inter">SUPERCOOLED</text>
+        <g stroke="#b066da" stroke-width="2.2" stroke-opacity=".65">
+          <path id="s5-p1" d="M194 230 H252 V215 H308"/>
+          <path id="s5-p3" d="M194 230 H230 V535 H308"/>
+          <path id="s5-p5" d="M308 555 H465"/>
+        </g>
+        <g stroke="#d8b6ec" stroke-width="2.2" stroke-opacity=".55">
+          <path id="s5-p2" d="M194 575 H252 V540 H308"/>
+          <path id="s5-p4" d="M194 575 H225 V210 H308"/>
+          <path id="s5-p6" d="M465 565 H560 V470 H600"/>
+        </g>
+        <path id="s5-p7" d="M435 220 H490 V365 H600" stroke="#b066da" stroke-width="2.2" stroke-opacity=".65"/>
+        <g stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="5 12">
+          <path d="M194 230 H308" class="flow" data-dur="2.4"/>
+          <path d="M194 575 H308" class="flow" data-dur="2.8"/>
+          <path d="M194 230 H230 V535 H308" class="flow" data-dur="3.8"/>
+          <path d="M194 575 H225 V210 H308" class="flow" data-dur="3.8"/>
+        </g>
+        <rect x="308" y="180" width="128" height="76" rx="14" fill="#262626" stroke="#b066da"/>
+        <text x="372" y="213" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter">PREBURNER</text>
+        <text x="372" y="234" text-anchor="middle" fill="#bebebe" font-size="13" font-family="Inter">kaya bahan bakar</text>
+        <rect x="308" y="505" width="128" height="76" rx="14" fill="#262626" stroke="#d8b6ec" stroke-opacity=".7"/>
+        <text x="372" y="538" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter">PREBURNER</text>
+        <text x="372" y="559" text-anchor="middle" fill="#bebebe" font-size="13" font-family="Inter">kaya oksigen</text>
+        <circle cx="490" cy="220" r="35" fill="#242424" stroke="#b066da"/><path d="M472 208 L508 232 M508 208 L472 232" stroke="#d8b6ec" stroke-width="4"/>
+        <circle cx="490" cy="565" r="35" fill="#242424" stroke="#d8b6ec" stroke-opacity=".75"/><path d="M472 553 L508 577 M508 553 L472 577" stroke="#d8b6ec" stroke-width="4"/>
+        <text x="490" y="276" text-anchor="middle" fill="#bebebe" font-size="13" font-family="Inter">TURBIN</text>
+        <text x="490" y="622" text-anchor="middle" fill="#bebebe" font-size="13" font-family="Inter">TURBIN</text>
+        <rect x="600" y="318" width="126" height="190" rx="34" fill="#222" stroke="#d8b6ec" stroke-opacity=".75"/>
+        <text x="663" y="398" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Inter">RUANG</text>
+        <text x="663" y="420" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Inter">BAKAR</text>
+        <path d="M676 508 L732 706 L804 706 L860 508 Z" fill="#202020" stroke="#b066da" stroke-opacity=".75"/>
+        <path id="s5-flame-shape" d="M704 520 L760 705 L800 705 L824 520 Z" fill="url(#s5-flame)" opacity=".88"/>
+        <path d="M720 536 L772 680 L790 680 L802 536 Z" fill="#f4e6ff" opacity=".55" id="s5-core"/>
+        <text x="730" y="770" text-anchor="middle" fill="#767676" font-size="13" font-family="Inter">NOZZLE / PLUME</text>
+        <text x="44" y="82" fill="#767676" font-size="13" letter-spacing="1.2" font-family="Inter">DIAGRAM SEDERHANA · BUKAN SKALA</text>
+        <g id="s5-rings"><circle cx="663" cy="414" r="84" stroke="#b066da" stroke-opacity=".25" stroke-dasharray="3 9"/><circle cx="663" cy="414" r="104" stroke="#b066da" stroke-opacity=".14"/></g>
+      </svg>
+      <div class="photo" id="s5-photo">
+        <img class="drift" src="assets/images/stock/raptor-test-fire.jpg" alt="Uji nyala mesin Raptor SpaceX">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Uji Raptor · arsip</div>
+      </div>
+      <div id="s5-warn"><b>Harga efisiensinya?</b><br>Tekanan dan panas ekstrem. Turbin oksigen harus tahan lingkungan sangat korosif.</div>
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section id="s6" class="scene clip" data-start="188.4" data-duration="47.6" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s6-eyebrow" class="eyebrow">SUPER HEAVY / URUTAN PULANG</div>
+      <h2 id="s6-h2">Pulang, membalik,<br><span class="accent">lalu ditangkap.</span></h2>
+      <div id="s6-lead">Dua menit setelah lepas landas, booster melepas Ship dan berbalik arah. Enam menit kemudian, ia harus hampir menggantung di depan lengan menara.</div>
+      <svg id="s6-diagram" viewBox="0 0 1000 800" fill="none" aria-hidden="true">
+        <defs><linearGradient id="s6-trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8529b0" stop-opacity=".15"/><stop offset=".5" stop-color="#b066da"/><stop offset="1" stop-color="#d8b6ec"/></linearGradient></defs>
+        <g opacity=".5" stroke="#fff" stroke-opacity=".1" stroke-dasharray="2 12"><line x1="0" y1="690" x2="1000" y2="690"/><line x1="0" y1="520" x2="1000" y2="520"/><line x1="0" y1="350" x2="1000" y2="350"/><line x1="0" y1="180" x2="1000" y2="180"/></g>
+        <path d="M120 690 C210 430 390 180 560 90" stroke="#b066da" stroke-opacity=".35" stroke-width="2"/>
+        <path id="s6-ascent" d="M120 690 C210 430 390 180 560 90" stroke="url(#s6-trail)" stroke-width="3.5"/>
+        <path id="s6-back" d="M560 90 C720 150 775 300 805 430" stroke="url(#s6-trail)" stroke-width="3.5"/>
+        <path id="s6-land" d="M805 430 C815 455 805 475 800 492" stroke="#d8b6ec" stroke-width="3.5" stroke-dasharray="8 8"/>
+        <rect x="868" y="300" width="34" height="390" fill="#232323" stroke="#555"/><rect x="878" y="300" width="12" height="390" fill="#777" opacity=".45"/>
+        <g id="s6-arms"><rect x="742" y="444" width="170" height="12" rx="6" fill="#b066da"/><rect x="742" y="482" width="170" height="12" rx="6" fill="#8529b0"/></g>
+        <rect x="812" y="674" width="150" height="26" rx="4" fill="#2a2a2a" stroke="#8529b0"/>
+        <circle cx="120" cy="690" r="8" fill="#d8b6ec"/><rect x="70" y="692" width="100" height="7" rx="3" fill="#444"/>
+        <g id="s6-hotflash" transform="translate(560 90)"><circle r="26" fill="#b066da" opacity=".25"/><path d="M0 -22 L7 -6 L23 0 L7 6 L0 22 L-7 6 L-23 0 L-7 -6 Z" fill="#f4e6ff"/></g>
+        <circle id="s6-dot" cx="120" cy="690" r="10" fill="#fff"/><circle id="s6-dot-glow" cx="120" cy="690" r="22" fill="#b066da" opacity=".25"/>
+        <g font-family="Inter" font-size="14" fill="#bebebe">
+          <text x="92" y="662">T+0 · LIFTOFF</text>
+          <text x="470" y="48" fill="#fff" font-weight="700">T+2:19 MECO</text>
+          <text x="470" y="68">T+2:21 hot staging</text>
+          <text x="690" y="172" fill="#d8b6ec">BOOSTBACK</text>
+          <text x="700" y="342">COAST · GRID FIN</text>
+          <text x="590" y="620" fill="#fff" font-weight="700">T+6:00</text>
+          <text x="590" y="640">landing burn</text>
+          <text x="640" y="430" fill="#d8b6ec">CATCH</text>
+        </g>
+        <g id="s6-gridfin" transform="translate(74 86)">
+          <circle cx="70" cy="70" r="58" fill="#1d1d1d" stroke="#b066da" stroke-opacity=".35"/>
+          <rect x="52" y="32" width="36" height="76" rx="8" fill="#2e2e2e" stroke="#d8b6ec"/>
+          <rect x="24" y="58" width="16" height="22" rx="2" fill="#b066da"/><rect x="100" y="58" width="16" height="22" rx="2" fill="#b066da"/><rect x="53" y="16" width="34" height="14" rx="2" fill="#8529b0"/>
+          <circle cx="70" cy="69" r="3" fill="#fff"/><circle cx="34" cy="69" r="2.5" fill="#f4e6ff"/><circle cx="106" cy="69" r="2.5" fill="#f4e6ff"/>
+          <text x="70" y="150" text-anchor="middle" fill="#bebebe" font-size="13" font-family="Inter">3 GRID FIN · 2 HARD POINT</text>
+        </g>
+      </svg>
+      <div class="photo" id="s6-photo">
+        <img class="drift" src="assets/images/stock/starship-booster-approach.jpg" alt="Super Heavy mendekati menara saat pendaratan">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Arsip · pendekatan booster</div>
+      </div>
+      <div id="s6-steps">
+        <div class="card"><div class="n">01 · HOT STAGING</div><b>Ship menyala, booster lepas.</b><p>Sebagian besar mesin mati sekitar T+2:19.</p></div>
+        <div class="card"><div class="n">02 · BOOSTBACK</div><b>Balik arah pulang.</b><p>Setelah itu meluncur tanpa mesin.</p></div>
+        <div class="card"><div class="n">03 · GRID FIN</div><b>Kemudi udara + titik tangkap.</b><p>Dua hardpoint ada di grid fin Block 3.</p></div>
+        <div class="card"><div class="n">04 · CATCH</div><b>13 mesin inti → hover → lengan.</b><p>Lengan menutup, mesin mati, beban pindah.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section id="s7" class="scene clip" data-start="236" data-duration="53.7" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s7-eyebrow" class="eyebrow">SHIP 42 / DARI ORBIT KE LENGAN</div>
+      <h2 id="s7-h2">18 detik dari orbit<br><span class="accent">ke lengan menara.</span></h2>
+      <div id="s7-stats">
+        <div class="card"><div class="kpi">22<span style="font-size:19px">j</span> 32<span style="font-size:19px">m</span></div><div class="lbl">durasi misi</div></div>
+        <div class="card"><div class="kpi">±14</div><div class="lbl">orbit Bumi</div></div>
+        <div class="card"><div class="kpi">26</div><div class="lbl">Starlink V3</div></div>
+        <div class="card"><div class="kpi">3→2→1</div><div class="lbl">mesin landing burn</div></div>
+      </div>
+      <svg id="s7-ring" viewBox="0 0 350 350" fill="none" aria-hidden="true">
+        <circle cx="175" cy="175" r="148" stroke="#343434"/>
+        <circle id="s7-ring-arc" cx="175" cy="175" r="148" stroke="#b066da" stroke-width="5" stroke-linecap="round" stroke-dasharray="930" stroke-dashoffset="0" transform="rotate(-90 175 175)"/>
+        <circle cx="175" cy="175" r="120" stroke="#b066da" stroke-opacity=".18" stroke-dasharray="3 9"/>
+        <text x="175" y="170" text-anchor="middle" fill="#fff" font-size="108" font-weight="830" letter-spacing="-6" font-family="Inter">18</text>
+        <text x="175" y="206" text-anchor="middle" fill="#bebebe" font-size="14" letter-spacing="1.5" font-family="Inter">DETIK</text>
+        <text x="175" y="230" text-anchor="middle" fill="#767676" font-size="12" font-family="Inter">LANDING BURN → CATCH</text>
+      </svg>
+      <div id="s7-steps">
+        <div class="eng" id="s7-e3"><div class="big">3</div><div class="sm">mesin · T+22:32:16</div></div>
+        <div class="arr">→</div>
+        <div class="eng" id="s7-e2"><div class="big">2</div><div class="sm">T+22:32:26</div></div>
+        <div class="arr">→</div>
+        <div class="eng" id="s7-e1"><div class="big">1</div><div class="sm">T+22:32:33</div></div>
+        <div class="arr">→</div>
+        <div class="eng" id="s7-e0"><div class="big accent3">✓</div><div class="sm">shutdown + catch</div></div>
+      </div>
+      <div id="s7-checks">
+        <div class="ck"><b>13 Nov 2026</b><span>Liftoff 22:47 UTC · Starbase</span></div>
+        <div class="ck"><b>Deorbit + entry</b><span>Satu mesin · ubin heksagonal</span></div>
+        <div class="ck"><b>Hawaii &amp; Chile</b><span>Pemeriksaan kesehatan</span></div>
+        <div class="ck"><b>T+22:32:34</b><span>Lengan menutup · mesin mati</span></div>
+      </div>
+      <div class="photo" id="s7-photo">
+        <img class="drift" src="assets/images/stock/starship-heat-shield.jpg" alt="Inspeksi ubin perisai panas Starship">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Perisai panas · arsip</div>
+      </div>
+      <div id="s7-credit">Foto: Lars Plougmann · CC BY-SA 2.0. Ribuan ubin keramik heksagonal; empat flap membantu manuver.</div>
+    </div>
+  </section>
+
+  <!-- S8 -->
+  <section id="s8" class="scene clip" data-start="289.7" data-duration="45.5" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s8-eyebrow" class="eyebrow">TANPA KAKI PENDARATAN</div>
+      <h2 id="s8-h2">Kenapa tidak mendarat<br><span class="accent">seperti Falcon 9?</span></h2>
+      <svg id="s8-compare" viewBox="0 0 860 500" fill="none" aria-hidden="true">
+        <line x1="430" y1="20" x2="430" y2="470" stroke="#fff" stroke-opacity=".12" stroke-dasharray="3 10"/>
+        <text x="20" y="34" fill="#bebebe" font-size="15" letter-spacing="2" font-family="Inter">FALCON 9 · KAKI + MEKANISME</text>
+        <text x="450" y="34" fill="#d8b6ec" font-size="15" letter-spacing="2" font-family="Inter">STARSHIP · MENARA</text>
+        <g id="s8-f9">
+          <rect x="150" y="80" width="58" height="300" rx="10" fill="#2b2b2b" stroke="#bebebe" stroke-opacity=".55"/>
+          <rect x="150" y="80" width="58" height="30" rx="9" fill="#8529b0" opacity=".7"/>
+          <path d="M158 380 L100 462 M200 380 L258 462" stroke="#bebebe" stroke-width="10" stroke-linecap="round"/>
+          <path d="M164 388 L116 462 M194 388 L242 462" stroke="#8529b0" stroke-width="3" stroke-dasharray="4 6"/>
+          <circle cx="139" cy="462" r="8" fill="#bebebe"/><circle cx="219" cy="462" r="8" fill="#bebebe"/>
+          <text x="179" y="470" text-anchor="middle" fill="#767676" font-size="13" font-family="Inter">kaki = massa + mekanisme</text>
+        </g>
+        <g id="s8-ss">
+          <rect x="632" y="185" width="64" height="240" rx="8" fill="#2b2b2b" stroke="#b066da" stroke-opacity=".7"/>
+          <path d="M646 185 C648 140 660 104 664 86 C668 104 680 140 682 185 Z" fill="#343434" stroke="#d8b6ec" stroke-opacity=".65"/>
+          <rect x="620" y="212" width="16" height="30" rx="2" fill="#8529b0"/><rect x="692" y="212" width="16" height="30" rx="2" fill="#8529b0"/>
+          <rect x="760" y="96" width="28" height="350" fill="#232323" stroke="#555"/>
+          <rect x="690" y="270" width="98" height="13" rx="6" fill="#b066da"/>
+          <rect x="690" y="305" width="98" height="13" rx="6" fill="#8529b0"/>
+          <circle cx="688" cy="440" r="8" fill="#d8b6ec"/>
+          <text x="664" y="470" text-anchor="middle" fill="#d8b6ec" font-size="13" font-family="Inter">tanpa kaki</text>
+        </g>
+        <g id="s8-mass"><rect x="150" y="55" width="58" height="7" rx="3" fill="#8529b0" opacity=".55"/><text x="220" y="63" fill="#767676" font-size="11" font-family="Inter">massa ekstra</text></g>
+        <text x="420" y="492" text-anchor="middle" fill="#767676" font-size="12" font-family="Inter">ILUSTRASI PERBANDINGAN · BUKAN SKALA</text>
+      </svg>
+      <div id="s8-reasons">
+        <div class="card" id="s8-r1"><div class="rnum">01</div><b>Lebih ringan.</b><p>Kaki dan mekanismenya adalah massa yang ikut dibawa ke atas.</p></div>
+        <div class="card" id="s8-r2"><div class="rnum">02</div><b>Menara serbaguna.</b><p>Sekaligus jadi tempat mendarat, derek, dan landasan peluncur.</p></div>
+        <div class="card" id="s8-r3"><div class="rnum">03</div><b>Tetap kering.</b><p>Ship tidak harus masuk air laut seperti saat splashdown Pasifik.</p></div>
+      </div>
+      <div class="photo" id="s8-photo">
+        <img class="drift" src="assets/images/stock/starship-night-stack.jpg" alt="Starship dan Super Heavy di landasan pada malam hari">
+        <div class="ptag">Arsip · stack malam</div>
+      </div>
+      <div id="s8-caveat"><b>Catatan penting:</b> Flight 15 baru membuktikan penangkapan — belum berarti Ship bisa langsung terbang lagi. Inspeksi dan perawatan tetap diperlukan.</div>
+    </div>
+  </section>
+
+  <!-- S9 -->
+  <section id="s9" class="scene clip" data-start="335.2" data-duration="50.1" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s9-eyebrow" class="eyebrow">KERUMITAN / FLIGHT 15</div>
+      <h2 id="s9-h2">Ribuan kriteria.<br><span class="accent">Satu keputusan.</span></h2>
+      <div id="s9-dash">
+        <div class="dh"><span class="lbl">ILUSTRASI CHECKLIST PRA-CATCH</span><span class="badge ok">RIBUAN KRITERIA</span></div>
+        <div id="s9-row1" class="s9-row"><span class="led"></span>Sistem booster sehat<span class="val">GO</span></div>
+        <div id="s9-row2" class="s9-row"><span class="led"></span>Sistem menara &amp; lengan<span class="val">GO</span></div>
+        <div id="s9-row3" class="s9-row"><span class="led"></span>Lintasan &amp; zona aman<span class="val">GO</span></div>
+        <div id="s9-row4" class="s9-row warn"><span class="led"></span>Massa propelan cukup untuk pulang<span class="val">BATAS</span></div>
+        <div id="s9-row5" class="s9-row"><span class="led"></span>Perintah manual Flight Director<span class="val">MENUNGGU</span></div>
+        <div id="s9-banner"><b>AUTO-ABORT</b><span>pelanggaran kriteria → divert ke zona aman</span></div>
+      </div>
+      <svg id="s9-map" viewBox="0 0 690 540" fill="none" aria-hidden="true">
+        <defs><linearGradient id="s9-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#231c28"/><stop offset="1" stop-color="#1d1d1d"/></linearGradient></defs>
+        <rect x="2" y="2" width="686" height="536" rx="14" fill="url(#s9-water)" stroke="#343434"/>
+        <path d="M2 2 H190 C180 110 220 180 180 260 C150 320 160 390 230 450 C265 482 285 510 290 538 H2 Z" fill="#2a2a2a" stroke="#4a4a4a"/>
+        <path d="M190 2 C220 80 170 150 230 220 C270 270 250 340 300 400 C330 440 310 500 290 538" stroke="#b066da" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 9"/>
+        <rect x="655" y="380" width="24" height="110" fill="#232323" stroke="#555"/>
+        <circle cx="610" cy="430" r="7" fill="#d8b6ec"/>
+        <text x="556" y="462" fill="#bebebe" font-size="14" font-family="Inter">STARBASE</text>
+        <path id="s9-trajectory" d="M610 430 C540 350 500 290 420 245" stroke="#d8a24a" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <g id="s9-target"><circle cx="420" cy="240" r="26" fill="none" stroke="#d8a24a" stroke-opacity=".6"/><circle cx="420" cy="240" r="10" fill="#d8a24a"/><path d="M390 210 L406 226 M450 210 L434 226 M390 270 L406 254 M450 270 L434 254" stroke="#d8a24a"/></g>
+        <text x="420" y="196" text-anchor="middle" fill="#e7c48d" font-size="15" font-weight="700" font-family="Inter">DIVERT / ZONA AMAN</text>
+        <text x="330" y="330" fill="#767676" font-size="14" letter-spacing="2" font-family="Inter">TELUK MEKSIKO</text>
+        <text x="42" y="500" fill="#767676" font-size="13" font-family="Inter">ILUSTRASI PETA · BUKAN SKALA</text>
+      </svg>
+      <div class="photo" id="s9-photo">
+        <img class="drift" src="assets/images/stock/starship-liftoff.jpg" alt="Starship lepas landas dari Starbase">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Liftoff · arsip</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10 -->
+  <section id="s10" class="scene clip" data-start="385.3" data-duration="46.7" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s10-eyebrow" class="eyebrow">PENCAPAIAN 2026</div>
+      <h2 id="s10-h2">Belum selesai —<br><span class="accent">tapi sudah berubah.</span></h2>
+      <div id="s10-cards">
+        <div class="card" id="s10-c1"><div class="fl">FLIGHT 12 · MEI</div><b>Block 3 debut</b><p>Raptor 3 dan Pad 2 terbang perdana.</p><span class="badge bad">booster ✕</span></div>
+        <div class="card" id="s10-c2"><div class="fl">FLIGHT 13 · JULI</div><b>Starlink V3</b><p>Mulai menerbangkan satelit V3.</p><span class="badge bad">booster ✕</span></div>
+        <div class="card" id="s10-c3"><div class="fl">FLIGHT 14 · SEPT</div><b>Orbit pertama</b><p>26 satelit dilepas; misi Ship diperpendek.</p><span class="badge ok">orbit ✓</span></div>
+        <div class="card" id="s10-c4"><div class="fl">FLIGHT 15 · NOV</div><b>Ship 42 ditangkap</b><p>22 jam 32 menit; catch pertama dari orbit.</p><span class="badge ok">ship ✓</span><span class="badge bad">booster ✕</span></div>
+      </div>
+      <div class="photo" id="s10-photo">
+        <img class="drift" src="assets/images/stock/starship-flight5-return-sequence.jpg" alt="Sekuens kembalinya Super Heavy ke menara">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <div class="ptag">Arsip · sekuens return</div>
+      </div>
+      <div id="s10-bottom">
+        <div class="q">Analis industri menyebut penangkapan Ship ini <b>langkah besar yang mengurangi risiko reusability</b> — meski reusability penuh tetap harus dibuktikan.</div>
+        <div id="s10-full"><i></i>PEMULIHAN PENUH: BELUM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11 -->
+  <section id="s11" class="scene clip" data-start="432" data-duration="49" data-track-index="1">
+    <div class="veil"></div>
+    <div class="wrap">
+      <div id="s11-eyebrow" class="eyebrow">FLIGHT 16 / UJIAN BERIKUTNYA</div>
+      <h2 id="s11-h2">Dua roket.<br><span class="accent">Satu menara.</span></h2>
+      <div id="s11-card">
+        <div class="date">21 Des 2026</div>
+        <div class="utc">21:00 UTC · Starbase</div>
+        <div class="meta">
+          <div class="card"><div class="k">Booster</div><div class="v">B23</div></div>
+          <div class="card"><div class="k">Ship</div><div class="v">Ship 43</div></div>
+          <div class="card"><div class="k">Payload</div><div class="v">24 V3</div></div>
+        </div>
+        <div id="s11-note">Target: menangkap booster dan ship. Lebih banyak cadangan propelan, MECO sekitar satu detik lebih awal. Jika berhasil: pemulihan penuh pertama sistem peluncuran orbit.</div>
+      </div>
+      <svg id="s11-converge" viewBox="0 0 1080 680" fill="none" aria-hidden="true">
+        <path d="M90 570 C300 520 560 460 830 408" stroke="#b066da" stroke-opacity=".3" stroke-width="2"/>
+        <path id="s11-path-b" d="M90 570 C300 520 560 460 830 408" stroke="#b066da" stroke-width="3.2" stroke-dasharray="10 10"/>
+        <path d="M90 80 C250 120 460 210 620 300 C710 350 780 382 830 408" stroke="#d8b6ec" stroke-opacity=".3" stroke-width="2"/>
+        <path id="s11-path-s" d="M90 80 C250 120 460 210 620 300 C710 350 780 382 830 408" stroke="#d8b6ec" stroke-width="3.2" stroke-dasharray="4 12"/>
+        <rect x="912" y="170" width="36" height="360" fill="#232323" stroke="#555"/><rect x="922" y="170" width="14" height="360" fill="#777" opacity=".45"/>
+        <g id="s11-arms"><rect x="824" y="392" width="158" height="13" rx="6" fill="#b066da"/><rect x="824" y="426" width="158" height="13" rx="6" fill="#8529b0"/></g>
+        <circle id="s11-targetring" cx="864" cy="414" r="44" stroke="#d8b6ec" stroke-opacity=".5"/>
+        <circle id="s11-bdot" cx="90" cy="570" r="10" fill="#b066da"/><circle id="s11-sdot" cx="90" cy="80" r="10" fill="#d8b6ec"/>
+        <g font-family="Inter" font-size="15" fill="#bebebe">
+          <text x="90" y="50" fill="#d8b6ec" font-weight="700">SHIP 43 · DARI ORBIT</text>
+          <text x="90" y="614" fill="#b066da" font-weight="700">BOOSTER 23 · BOOSTBACK</text>
+          <text x="692" y="466" fill="#fff" font-weight="700">CATCH</text>
+          <text x="692" y="486">target kedua tahap</text>
+        </g>
+        <text x="978" y="558" fill="#767676" font-size="13" font-family="Inter">ILLUSTRASI · BUKAN SKALA</text>
+      </svg>
+      <div class="photo" id="s11-photo">
+        <img class="drift" src="assets/images/stock/starship-starbase-2026.jpg" alt="Aerial Starbase 2026">
+        <div class="ptag">Starbase · arsip 2026</div>
+      </div>
+      <div id="s11-close">
+        <div class="c1">Bukan sihir. Data, perbaikan,<br>dan keberanian untuk mencoba lagi.</div>
+        <div class="c2">Di balik dua lengan baja itu: <b>ribuan keputusan kecil</b> yang harus benar.</div>
+      </div>
+    </div>
+  </section>
+
+    <audio data-hf-media-start-basis="local" id="vo" class="clip" src="assets/audio/vo/starship-catch-2026-vo.wav" data-start="0" data-duration="480.810" data-volume="1" data-track-index="2"></audio>
+  <audio data-hf-media-start-basis="local" id="bgm" class="clip" src="assets/audio/bgm/starship-catch-bgm.mp3" data-start="0" data-duration="481.032" data-volume="1" data-track-index="3"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx1" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="0.20" data-duration="0.900" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx2" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="0.85" data-duration="0.085" data-volume="0.36" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx3" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="1.45" data-duration="1.150" data-volume="0.34" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx4" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="2.15" data-duration="0.085" data-volume="0.30" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx5" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="3.15" data-duration="1.450" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx6" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="5.00" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx7" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="8.40" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx8" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="11.80" data-duration="0.900" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx9" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="15.20" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx10" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="18.60" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx11" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="22.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx12" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="25.20" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx13" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="28.60" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx14" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="32.00" data-duration="0.900" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx15" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="35.40" data-duration="0.085" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx16" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="37.00" data-duration="3.400" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx17" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="40.08" data-duration="0.900" data-volume="0.30" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx18" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="41.30" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx19" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="43.20" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx20" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="45.00" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx21" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="47.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx22" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="49.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx23" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="51.50" data-duration="0.900" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx24" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="54.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx25" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="56.50" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx26" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="59.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx27" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="62.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx28" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="65.00" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx29" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="68.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx30" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="71.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx31" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="74.40" data-duration="0.900" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx32" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="75.10" data-duration="0.900" data-volume="0.30" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx33" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="76.40" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx34" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="79.00" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx35" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="81.50" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx36" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="84.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx37" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="87.00" data-duration="0.580" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx38" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="90.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx39" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="93.00" data-duration="1.150" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx40" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="96.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx41" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="99.00" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx42" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="102.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx43" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="105.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx44" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="108.00" data-duration="0.900" data-volume="0.25" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx45" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="111.00" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx46" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="114.40" data-duration="0.900" data-volume="0.24" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx47" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="115.33" data-duration="0.900" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx48" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="116.95" data-duration="0.580" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx49" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="119.45" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx50" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="122.85" data-duration="0.580" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx51" class="clip" src="assets/audio/sfx/ss-clamp.wav" data-start="125.65" data-duration="0.620" data-volume="0.32" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx52" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="128.25" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx53" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="131.75" data-duration="0.580" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx54" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="134.45" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx55" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="137.25" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx56" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="140.25" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx57" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="143.25" data-duration="0.580" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx58" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="146.05" data-duration="0.900" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx59" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="147.38" data-duration="0.900" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx60" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="149.10" data-duration="1.050" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx61" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="151.70" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx62" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="154.50" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx63" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="157.30" data-duration="1.050" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx64" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="160.50" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx65" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="163.30" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx66" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="166.30" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx67" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="169.30" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx68" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="172.30" data-duration="1.050" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx69" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="175.30" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx70" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="178.30" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx71" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="181.30" data-duration="1.450" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx72" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="183.80" data-duration="3.400" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx73" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="187.10" data-duration="0.900" data-volume="0.26" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx74" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="188.48" data-duration="0.900" data-volume="0.32" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx75" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="190.30" data-duration="1.050" data-volume="0.32" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx76" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="192.90" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx77" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="195.90" data-duration="1.150" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx78" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="198.90" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx79" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="202.20" data-duration="0.900" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx80" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="205.20" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx81" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="208.40" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx82" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="211.40" data-duration="0.580" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx83" class="clip" src="assets/audio/sfx/ss-clamp.wav" data-start="214.40" data-duration="0.620" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx84" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="217.40" data-duration="1.150" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx85" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="220.40" data-duration="0.085" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx86" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="223.40" data-duration="0.900" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx87" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="226.40" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx88" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="229.40" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx89" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="231.90" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx90" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="234.40" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx91" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="236.08" data-duration="0.900" data-volume="0.32" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx92" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="237.50" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx93" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="239.20" data-duration="0.620" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx94" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="241.50" data-duration="0.220" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx95" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="244.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx96" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="246.80" data-duration="0.220" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx97" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="249.50" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx98" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="252.00" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx99" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="255.00" data-duration="0.220" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx100" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="258.00" data-duration="1.050" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx101" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="261.00" data-duration="1.150" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx102" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="264.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx103" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="267.00" data-duration="1.450" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx104" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="270.00" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx105" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="273.00" data-duration="0.085" data-volume="0.24" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx106" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="276.00" data-duration="0.220" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx107" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="279.00" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx108" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="282.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx109" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="285.00" data-duration="1.450" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx110" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="287.50" data-duration="0.900" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx111" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="289.78" data-duration="0.900" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx112" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="291.40" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx113" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="293.70" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx114" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="296.70" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx115" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="299.70" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx116" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="302.70" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx117" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="305.70" data-duration="0.580" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx118" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="308.70" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx119" class="clip" src="assets/audio/sfx/ss-clamp.wav" data-start="311.70" data-duration="0.620" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx120" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="314.70" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx121" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="317.70" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx122" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="320.70" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx123" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="323.70" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx124" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="326.70" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx125" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="329.70" data-duration="0.085" data-volume="0.24" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx126" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="332.70" data-duration="0.085" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx127" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="334.50" data-duration="0.900" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx128" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="335.28" data-duration="0.900" data-volume="0.32" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx129" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="337.80" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx130" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="340.20" data-duration="0.220" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx131" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="342.70" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx132" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="345.20" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx133" class="clip" src="assets/audio/sfx/ss-alarm.wav" data-start="348.20" data-duration="0.720" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx134" class="clip" src="assets/audio/sfx/ss-abort.wav" data-start="351.20" data-duration="0.950" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx135" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="354.20" data-duration="1.150" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx136" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="357.20" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx137" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="360.20" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx138" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="363.20" data-duration="0.220" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx139" class="clip" src="assets/audio/sfx/ss-alarm.wav" data-start="366.20" data-duration="0.720" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx140" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="369.20" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx141" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="372.20" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx142" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="375.20" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx143" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="378.20" data-duration="0.085" data-volume="0.24" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx144" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="381.20" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx145" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="383.70" data-duration="0.900" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx146" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="385.38" data-duration="0.900" data-volume="0.30" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx147" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="386.90" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx148" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="389.30" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx149" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="392.30" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx150" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="395.30" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx151" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="398.30" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx152" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="401.30" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx153" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="404.30" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx154" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="407.30" data-duration="0.085" data-volume="0.26" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx155" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="410.30" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx156" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="413.30" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx157" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="416.30" data-duration="1.450" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx158" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="419.30" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx159" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="422.30" data-duration="0.900" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx160" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="425.30" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx161" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="428.30" data-duration="0.085" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx162" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="432.08" data-duration="0.900" data-volume="0.32" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx163" class="clip" src="assets/audio/sfx/ss-ignite.wav" data-start="433.80" data-duration="1.050" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx164" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="436.00" data-duration="0.085" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx165" class="clip" src="assets/audio/sfx/ss-scan.wav" data-start="438.50" data-duration="0.620" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx166" class="clip" src="assets/audio/sfx/ss-beep.wav" data-start="441.00" data-duration="0.220" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx167" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="444.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx168" class="clip" src="assets/audio/sfx/ss-hydraulic.wav" data-start="447.00" data-duration="0.580" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx169" class="clip" src="assets/audio/sfx/ss-clamp.wav" data-start="450.00" data-duration="0.620" data-volume="0.28" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx170" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="453.00" data-duration="1.150" data-volume="0.26" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx171" class="clip" src="assets/audio/sfx/ss-shimmer.wav" data-start="456.00" data-duration="1.450" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx172" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="459.00" data-duration="3.400" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx173" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="462.00" data-duration="0.085" data-volume="0.24" data-track-index="5"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx174" class="clip" src="assets/audio/sfx/ss-whoosh.wav" data-start="465.00" data-duration="0.900" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx175" class="clip" src="assets/audio/sfx/ss-tick-hi.wav" data-start="468.00" data-duration="0.085" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx176" class="clip" src="assets/audio/sfx/ss-sub.wav" data-start="471.00" data-duration="1.150" data-volume="0.24" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx177" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="474.00" data-duration="0.085" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx178" class="clip" src="assets/audio/sfx/ss-chord.wav" data-start="477.00" data-duration="3.400" data-volume="0.22" data-track-index="4"></audio>
+  <audio data-hf-media-start-basis="local" id="sfx179" class="clip" src="assets/audio/sfx/ss-tick.wav" data-start="479.20" data-duration="0.085" data-volume="0.20" data-track-index="5"></audio>
+</div>
+<script>
+(() => {
+  const S = [0, 40, 75, 115.25, 147.3, 188.4, 236, 289.7, 335.2, 385.3, 432, 481];
+  const tl = gsap.timeline({ paused: true });
+  const show = (sel, t, dur = 0.55, y = 22) => {
+    tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, t);
+  };
+  const hide = (sel, t, dur = 0.4) => {
+    tl.to(sel, { opacity: 0, duration: dur, ease: "power1.in" }, t);
+  };
+
+  tl.fromTo("#progress-line", { scaleX: 0 }, { scaleX: 1, duration: 481, ease: "none" }, 0);
+
+  /* persistent ambient motion */
+  tl.fromTo("#orb-a", { x: -40, y: -20, scale: 1 }, { x: 90, y: 60, scale: 1.14, duration: 17, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.fromTo("#orb-b", { x: 30, y: -30, scale: 1.05 }, { x: -90, y: 70, scale: 0.94, duration: 21, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.fromTo("#orb-c", { x: 0, y: 20, scale: 0.95 }, { x: -70, y: -40, scale: 1.12, duration: 19, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.fromTo("#bg-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "80px 80px", duration: 14, repeat: -1, ease: "none" }, 0);
+  tl.fromTo("#stars", { x: 0, y: 0 }, { x: 40, y: -26, duration: 24, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.fromTo("#noise", { opacity: 0.022 }, { opacity: 0.045, duration: 0.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+
+  document.querySelectorAll(".drift").forEach((el, i) => {
+    tl.fromTo(el, { scale: 1.04, xPercent: i % 2 ? -1.4 : 1.4, yPercent: i % 3 ? 1 : -1 }, { scale: 1.13, xPercent: i % 2 ? 1.4 : -1.4, yPercent: i % 3 ? -1.5 : 1.5, duration: 14 + (i % 5) * 1.6, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
+  });
+  document.querySelectorAll(".flow").forEach((el) => {
+    tl.fromTo(el, { strokeDashoffset: 0 }, { strokeDashoffset: -68, duration: Number(el.dataset.dur) || 2.6, repeat: -1, ease: "none" }, 0);
+  });
+
+  /* ---------------- S1 ---------------- */
+  show("#s1-eyebrow", 0.2, 0.5, 10);
+  show("#s1-h1", 0.6, 0.85, 44);
+  show("#s1-sub", 1.4, 0.6, 22);
+  show("#s1-chips", 2.05, 0.6, 18);
+  show("#s1-note", 3.1, 0.6, 18);
+  show("#s1-strip", 2.7, 0.6, 16);
+  tl.fromTo("#s1-frame", { opacity: 0, x: 46, scale: 0.98 }, { opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.45);
+  tl.fromTo("#s1-photo", { opacity: 0, x: 54, scale: 0.97 }, { opacity: 1, x: 0, scale: 1, duration: 1.0, ease: "power3.out" }, 0.55);
+  show("#s1-credit", 1.1, 0.5, 10);
+  tl.fromTo("#s1-orbit", { rotation: -10, opacity: 0 }, { rotation: 8, opacity: 0.75, duration: 24, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, 0.2);
+  tl.fromTo("#s1-scan", { x: 0, opacity: 0 }, { x: 700, opacity: 1, duration: 3.6, repeat: -1, repeatDelay: 1.4, ease: "power1.inOut" }, 1.0);
+  tl.to("#s1-h1", { y: -6, duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut" }, 2.2);
+  tl.to("#s1-photo", { y: -8, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, 1.6);
+  tl.fromTo("#s1-note", { borderLeftColor: "#8529b0" }, { borderLeftColor: "#d8b6ec", duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut" }, 3.8);
+
+  /* ---------------- S2 ---------------- */
+  show("#s2-eyebrow", S[1] + 0.2, 0.45, 10);
+  show("#s2-h2", S[1] + 0.55, 0.7, 34);
+  show("#s2-lead", S[1] + 1.2, 0.6, 20);
+  show("#s2-orbit", S[1] + 1.0, 0.8, 20);
+  tl.fromTo("#s2-line", { scaleX: 0 }, { scaleX: 1, duration: 4.2, ease: "power1.out" }, S[1] + 1.9);
+  ["#s2-i1", "#s2-i2", "#s2-i3", "#s2-i4"].forEach((sel, i) => {
+    show(sel, S[1] + 1.85 + i * 0.85, 0.55, 30);
+    tl.to(sel + " .badge", { scale: 1.06, duration: 0.7, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[1] + 3.0 + i * 1.4);
+  });
+  tl.fromTo(".big-year", { opacity: 0, x: 46 }, { opacity: 1, x: 0, duration: 1.1, ease: "power2.out" }, S[1] + 0.25);
+  tl.to(".big-year", { x: -18, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[1] + 1.5);
+  tl.fromTo("#s2-orbit", { rotation: 0 }, { rotation: 24, duration: 16, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[1] + 1.0);
+  tl.to("#s2-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[1] + 2.0);
+
+  /* ---------------- S3 ---------------- */
+  show("#s3-eyebrow", S[2] + 0.15, 0.45, 10);
+  show("#s3-h2", S[2] + 0.5, 0.7, 34);
+  show("#s3-rocket", S[2] + 1.1, 0.75, 30);
+  ["#s3-label-a", "#s3-label-b", "#s3-label-c"].forEach((sel, i) => show(sel, S[2] + 1.8 + i * 0.55, 0.5, 14));
+  tl.fromTo("#s3-tower-photo", { opacity: 0, x: 44, scale: 0.98 }, { opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "power3.out" }, S[2] + 1.2);
+  show("#s3-tower-ruler", S[2] + 1.8, 0.6, 0);
+  show("#s3-stats", S[2] + 2.5, 0.6, 20);
+  show("#s3-caption", S[2] + 2.1, 0.5, 10);
+  tl.to("#s3-rocket", { y: -9, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[2] + 3.3);
+  tl.to("#s3-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[2] + 2.0);
+  tl.to("#s3-tower-ruler", { opacity: 0.5, duration: 1.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[2] + 3.0);
+  tl.fromTo("#s3-stats .card", { borderColor: "#343434" }, { borderColor: "#8529b0", duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.25 }, S[2] + 3.5);
+
+  /* ---------------- S4 ---------------- */
+  show("#s4-eyebrow", S[3] + 0.15, 0.45, 10);
+  show("#s4-h2", S[3] + 0.5, 0.65, 32);
+  show("#s4-sub", S[3] + 1.1, 0.6, 20);
+  show("#s4-diagram", S[3] + 1.5, 0.75, 28);
+  tl.fromTo("#s4-photo", { opacity: 0, x: 42 }, { opacity: 1, x: 0, duration: 0.85, ease: "power3.out" }, S[3] + 1.3);
+  ["#s4-l1", "#s4-l2", "#s4-l3", "#s4-l4", "#s4-l5"].forEach((sel, i) => show(sel, S[3] + 2.1 + i * 0.4, 0.45, 12));
+  tl.fromTo("#s4-carriage", { y: 0 }, { y: -110, duration: 3.4, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[3] + 1.8);
+  tl.fromTo("#s4-arm-l", { rotation: -3 }, { rotation: 3, duration: 1.8, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "100% 50%" }, S[3] + 1.8);
+  tl.fromTo("#s4-arm-r", { rotation: 3 }, { rotation: -3, duration: 1.8, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "0% 50%" }, S[3] + 1.8);
+  tl.fromTo("#s4-cable", { strokeDashoffset: 0 }, { strokeDashoffset: -48, duration: 1.1, repeat: -1, ease: "none" }, 0);
+  tl.to("#s4-diagram", { y: -5, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[3] + 2.8);
+  tl.to("#s4-photo", { y: -7, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[3] + 2.5);
+
+  /* ---------------- S5 ---------------- */
+  show("#s5-eyebrow", S[4] + 0.15, 0.45, 10);
+  show("#s5-h2", S[4] + 0.5, 0.65, 32);
+  show("#s5-sub", S[4] + 1.1, 0.6, 20);
+  show("#s5-facts", S[4] + 1.9, 0.6, 18);
+  show("#s5-diagram", S[4] + 1.5, 0.8, 28);
+  tl.fromTo("#s5-photo", { opacity: 0, x: 40, scale: 0.98 }, { opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "power3.out" }, S[4] + 1.4);
+  show("#s5-warn", S[4] + 2.4, 0.55, 16);
+  tl.to("#s5-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[4] + 2.0);
+  tl.fromTo("#s5-flame-shape", { scaleY: 0.84, opacity: 0.7 }, { scaleY: 1.1, opacity: 1, duration: 0.55, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 0%" }, S[4] + 1.7);
+  tl.fromTo("#s5-core", { opacity: 0.3, scaleY: 0.9 }, { opacity: 0.8, scaleY: 1.12, duration: 0.38, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 0%" }, S[4] + 1.7);
+  tl.fromTo("#s5-rings", { rotation: 0 }, { rotation: 360, duration: 20, repeat: -1, ease: "none", svgOrigin: "663 414" }, 0);
+  tl.to("#s5-diagram", { y: -6, duration: 3.4, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[4] + 2.6);
+  tl.fromTo("#s5-warn", { borderLeftColor: "#8529b0" }, { borderLeftColor: "#d8a24a", duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[4] + 3.2);
+
+  /* ---------------- S6 ---------------- */
+  show("#s6-eyebrow", S[5] + 0.15, 0.45, 10);
+  show("#s6-h2", S[5] + 0.5, 0.65, 32);
+  show("#s6-lead", S[5] + 1.1, 0.6, 20);
+  show("#s6-diagram", S[5] + 1.45, 0.75, 26);
+  tl.fromTo("#s6-photo", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.85, ease: "power3.out" }, S[5] + 1.5);
+  document.querySelectorAll("#s6-steps .card").forEach((el, i) => show(el, S[5] + 2.0 + i * 0.4, 0.5, 20));
+  document.querySelectorAll("#s6-ascent,#s6-back,#s6-land").forEach((el) => {
+    const L = el.getTotalLength();
+    el.style.strokeDasharray = L;
+    el.style.strokeDashoffset = L;
+  });
+  tl.fromTo("#s6-ascent", { strokeDashoffset: 690 }, { strokeDashoffset: 0, duration: 11.5, ease: "power1.inOut" }, S[5] + 2.1);
+  tl.fromTo("#s6-back", { strokeDashoffset: 430 }, { strokeDashoffset: 0, duration: 10.5, ease: "sine.inOut" }, S[5] + 13.6);
+  tl.fromTo("#s6-land", { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 4.2, ease: "power1.in" }, S[5] + 24.1);
+  tl.fromTo("#s6-dot", { attr: { cx: 120, cy: 690 } }, { attr: { cx: 560, cy: 90 }, duration: 11.5, ease: "power1.inOut" }, S[5] + 2.1);
+  tl.fromTo("#s6-dot-glow", { attr: { cx: 120, cy: 690 } }, { attr: { cx: 560, cy: 90 }, duration: 11.5, ease: "power1.inOut" }, S[5] + 2.1);
+  tl.to("#s6-dot", { attr: { cx: 805, cy: 430 }, duration: 10.5, ease: "sine.inOut" }, S[5] + 13.6);
+  tl.to("#s6-dot-glow", { attr: { cx: 805, cy: 430 }, duration: 10.5, ease: "sine.inOut" }, S[5] + 13.6);
+  tl.to("#s6-dot", { attr: { cx: 800, cy: 492 }, duration: 4.2, ease: "power1.in" }, S[5] + 24.1);
+  tl.to("#s6-dot-glow", { attr: { cx: 800, cy: 492 }, duration: 4.2, ease: "power1.in" }, S[5] + 24.1);
+  tl.fromTo("#s6-hotflash", { scale: 0.6, opacity: 0.35 }, { scale: 1.18, opacity: 0.95, duration: 0.5, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[5] + 1.7);
+  tl.fromTo("#s6-dot-glow", { scale: 0.8, opacity: 0.18 }, { scale: 1.4, opacity: 0.45, duration: 0.7, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[5] + 2.0);
+  tl.fromTo("#s6-gridfin", { rotation: -5 }, { rotation: 5, duration: 2.2, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[5] + 2.4);
+  tl.fromTo("#s6-arms", { x: 0 }, { x: -6, duration: 1.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[5] + 26.0);
+  tl.to("#s6-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[5] + 2.0);
+
+  /* ---------------- S7 ---------------- */
+  show("#s7-eyebrow", S[6] + 0.15, 0.45, 10);
+  show("#s7-h2", S[6] + 0.5, 0.65, 32);
+  show("#s7-ring", S[6] + 1.0, 0.7, 28);
+  show("#s7-photo", S[6] + 1.2, 0.65, 22);
+  show("#s7-credit", S[6] + 1.7, 0.5, 10);
+  document.querySelectorAll("#s7-stats .card").forEach((el, i) => show(el, S[6] + 1.35 + i * 0.25, 0.5, 18));
+  ["#s7-e3", "#s7-e2", "#s7-e1", "#s7-e0"].forEach((sel, i) => show(sel, S[6] + 2.2 + i * 1.05, 0.45, 18));
+  document.querySelectorAll("#s7-checks .ck").forEach((el, i) => show(el, S[6] + 2.0 + i * 0.34, 0.45, 14));
+  tl.fromTo("#s7-ring-arc", { strokeDashoffset: 930 }, { strokeDashoffset: 0, duration: 10, repeat: -1, repeatDelay: 2.2, ease: "power1.inOut" }, S[6] + 1.2);
+  tl.fromTo("#s7-ring", { rotation: -6 }, { rotation: 6, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[6] + 1.0);
+  tl.fromTo("#s7-e3 .big, #s7-e2 .big, #s7-e1 .big", { y: 0 }, { y: -7, duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.22 }, S[6] + 3.0);
+  tl.fromTo("#s7-photo", { y: 0 }, { y: -8, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[6] + 2.2);
+  tl.to("#s7-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[6] + 2.0);
+  tl.fromTo("#s7-checks .ck", { borderLeftColor: "#8529b0" }, { borderLeftColor: "#d8b6ec", duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.25 }, S[6] + 4.0);
+
+  /* ---------------- S8 ---------------- */
+  show("#s8-eyebrow", S[7] + 0.15, 0.45, 10);
+  show("#s8-h2", S[7] + 0.5, 0.65, 32);
+  show("#s8-compare", S[7] + 1.1, 0.75, 26);
+  tl.fromTo("#s8-photo", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.85, ease: "power3.out" }, S[7] + 1.1);
+  document.querySelectorAll("#s8-reasons .card").forEach((el, i) => show(el, S[7] + 1.8 + i * 0.75, 0.5, 20));
+  show("#s8-caveat", S[7] + 3.0, 0.55, 16);
+  tl.fromTo("#s8-f9", { y: 0 }, { y: -9, duration: 2.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.0);
+  tl.fromTo("#s8-ss", { y: 0 }, { y: -5, duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.3);
+  tl.fromTo("#s8-mass", { x: -5, opacity: 0.7 }, { x: 9, opacity: 1, duration: 1.6, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.0);
+  tl.to("#s8-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.0);
+  tl.fromTo("#s8-caveat", { borderLeftColor: "#8529b0" }, { borderLeftColor: "#d8a24a", duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 3.5);
+  tl.to("#s8-r1 .rnum", { color: "#d8b6ec", duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.3);
+  tl.to("#s8-r2 .rnum", { color: "#d8b6ec", duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 2.8);
+  tl.to("#s8-r3 .rnum", { color: "#d8b6ec", duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[7] + 3.3);
+
+  /* ---------------- S9 ---------------- */
+  show("#s9-eyebrow", S[8] + 0.15, 0.45, 10);
+  show("#s9-h2", S[8] + 0.5, 0.65, 32);
+  show("#s9-dash", S[8] + 1.0, 0.6, 22);
+  document.querySelectorAll("#s9-dash .s9-row").forEach((el, i) => show(el, S[8] + 1.25 + i * 0.3, 0.42, 14));
+  show("#s9-banner", S[8] + 2.9, 0.5, 14);
+  show("#s9-map", S[8] + 1.35, 0.7, 22);
+  tl.fromTo("#s9-photo", { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, S[8] + 1.4);
+  tl.fromTo("#s9-row4", { backgroundColor: "rgba(216,162,74,.07)" }, { backgroundColor: "rgba(216,162,74,.18)", duration: 0.85, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[8] + 2.2);
+  tl.fromTo("#s9-target", { scale: 0.88, opacity: 0.7 }, { scale: 1.15, opacity: 1, duration: 0.85, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[8] + 1.9);
+  tl.fromTo("#s9-trajectory", { strokeDashoffset: 0 }, { strokeDashoffset: -42, duration: 1.2, repeat: -1, ease: "none" }, S[8] + 1.6);
+  tl.fromTo("#s9-map", { y: 0 }, { y: -6, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[8] + 2.4);
+  tl.fromTo("#s9-banner", { borderColor: "rgba(216,162,74,.4)" }, { borderColor: "rgba(216,162,74,.9)", duration: 0.7, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[8] + 3.4);
+  tl.to("#s9-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[8] + 2.0);
+  tl.fromTo("#s9-dash .s9-row .led", { scale: 1 }, { scale: 1.35, duration: 0.8, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.18 }, S[8] + 2.2);
+
+  /* ---------------- S10 ---------------- */
+  show("#s10-eyebrow", S[9] + 0.15, 0.45, 10);
+  show("#s10-h2", S[9] + 0.5, 0.65, 32);
+  document.querySelectorAll("#s10-cards .card").forEach((el, i) => show(el, S[9] + 1.1 + i * 0.42, 0.5, 24));
+  tl.fromTo("#s10-photo", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.85, ease: "power3.out" }, S[9] + 1.3);
+  show("#s10-bottom .q", S[9] + 2.8, 0.55, 18);
+  show("#s10-full", S[9] + 3.5, 0.5, 14);
+  tl.fromTo("#s10-c4", { borderColor: "#343434" }, { borderColor: "#8529b0", duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[9] + 2.8);
+  tl.fromTo("#s10-full i", { opacity: 0.35 }, { opacity: 1, duration: 0.75, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[9] + 3.8);
+  tl.to("#s10-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[9] + 2.0);
+  tl.fromTo("#s10-bottom .q", { borderLeftColor: "#8529b0" }, { borderLeftColor: "#d8b6ec", duration: 1.6, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[9] + 3.6);
+  tl.fromTo("#s10-cards .card .badge", { y: 0 }, { y: -3, duration: 1.0, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.12 }, S[9] + 3.2);
+
+  /* ---------------- S11 ---------------- */
+  show("#s11-eyebrow", S[10] + 0.15, 0.45, 10);
+  show("#s11-h2", S[10] + 0.5, 0.65, 32);
+  show("#s11-card", S[10] + 1.1, 0.6, 24);
+  show("#s11-converge", S[10] + 1.25, 0.75, 24);
+  tl.fromTo("#s11-photo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, S[10] + 1.2);
+  show("#s11-close .c1", S[10] + 2.5, 0.6, 18);
+  show("#s11-close .c2", S[10] + 3.5, 0.6, 14);
+  tl.fromTo("#s11-bdot", { attr: { cx: 90, cy: 570 } }, { attr: { cx: 830, cy: 408 }, duration: 12, repeat: -1, repeatDelay: 1.4, ease: "power2.inOut" }, S[10] + 2.0);
+  tl.fromTo("#s11-sdot", { attr: { cx: 90, cy: 80 } }, { attr: { cx: 830, cy: 408 }, duration: 14, repeat: -1, repeatDelay: 1.4, ease: "power2.inOut" }, S[10] + 2.4);
+  tl.fromTo("#s11-path-b", { strokeDashoffset: 0 }, { strokeDashoffset: -50, duration: 1.2, repeat: -1, ease: "none" }, S[10] + 1.4);
+  tl.fromTo("#s11-path-s", { strokeDashoffset: 0 }, { strokeDashoffset: -40, duration: 1.0, repeat: -1, ease: "none" }, S[10] + 1.4);
+  tl.fromTo("#s11-targetring", { scale: 0.9, opacity: 0.55 }, { scale: 1.2, opacity: 1, duration: 1.0, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }, S[10] + 2.0);
+  tl.fromTo("#s11-arms", { x: 0 }, { x: -7, duration: 1.25, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[10] + 2.2);
+  tl.to("#s11-h2", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[10] + 2.0);
+  tl.fromTo("#s11-close .c1", { opacity: 0.86 }, { opacity: 1, duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" }, S[10] + 3.4);
+
+  window.__timelines["starship-catch-2026"] = tl;
+})();
+</script>
+</body>
+</html>
