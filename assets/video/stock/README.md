@@ -3,7 +3,7 @@
 Semua klip di folder ini berasal dari **Mixkit** (Envato) dan dipakai di bawah
 [Mixkit License](https://mixkit.co/license/#videoFree): gratis untuk proyek
 komersial maupun nonkomersial, tanpa wajib atribusi. Klip sudah di-trim,
-di-crop, di-loop, dihapus audionya, dan di-encode ulang ke 720p/30fps.
+di-crop, di-loop, dihapus audionya, dan di-encode ulang ke 960×540/30fps dengan look abu gelap ter-bake.
 
 | File | Sumber |
 |---|---|

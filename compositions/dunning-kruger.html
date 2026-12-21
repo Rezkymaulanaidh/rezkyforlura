@@ -36,7 +36,8 @@ html, body { background: var(--bg); }
     #1d1d1d;
 }
 #bg-grid {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  position: absolute; left: -320px; top: -320px; width: 2560px; height: 1720px;
+  z-index: 0; pointer-events: none; opacity: 0.55;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
@@ -316,7 +317,7 @@ html, body { background: var(--bg); }
 }
 /* ---------- v2: ambient, transisi, stock media ---------- */
 #ambient { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.blob { position: absolute; border-radius: 50%; filter: blur(100px); will-change: transform, opacity; }
+.blob { position: absolute; border-radius: 50%; }
 .b1 { width: 860px; height: 860px; left: -220px; top: -300px; background: radial-gradient(circle, rgba(133, 41, 176, 0.42), transparent 66%); }
 .b2 { width: 760px; height: 760px; right: -220px; bottom: -260px; background: radial-gradient(circle, rgba(169, 95, 218, 0.28), transparent 66%); }
 .b3 { width: 560px; height: 560px; left: 48%; top: 34%; background: radial-gradient(circle, rgba(255, 255, 255, 0.075), transparent 66%); }
@@ -326,19 +327,17 @@ html, body { background: var(--bg); }
 }
 #scanline {
   position: absolute; left: 0; top: 0; width: 1920px; height: 240px; z-index: 2;
-  background: linear-gradient(180deg, transparent, rgba(169, 95, 218, 0.055), transparent);
-  mix-blend-mode: screen; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(169, 95, 218, 0.06), transparent);
+  pointer-events: none;
 }
 #sweep-wrap { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
 #sweep {
   position: absolute; left: 0; top: 0; width: 360px; height: 1080px; opacity: 0;
   background: linear-gradient(90deg, transparent, rgba(169, 95, 218, 0.10), rgba(224, 196, 242, 0.42), rgba(169, 95, 218, 0.10), transparent);
-  filter: blur(2px);
 }
 .broll-wrap { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; }
 .broll {
   position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover;
-  filter: grayscale(1) contrast(1.28) brightness(0.62);
 }
 .broll-tint {
   position: absolute; inset: 0;
@@ -364,7 +363,7 @@ html, body { background: var(--bg); }
 .s8-glyph.g2 { left: 44px; top: 742px; font-size: 42px; letter-spacing: 0; color: rgba(169, 95, 218, 0.30); }
 .stock-plato-bg {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0.10; mix-blend-mode: screen; pointer-events: none; filter: blur(0.4px);
+  opacity: 0.12; pointer-events: none;
 }
 #brw-s8 {
   position: absolute; left: 200px; top: 298px; width: 1520px; height: 540px;
@@ -372,8 +371,7 @@ html, body { background: var(--bg); }
 }
 #brw-s8 .s8-video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0.30; mix-blend-mode: screen; pointer-events: none;
-  filter: grayscale(1) contrast(1.2) brightness(0.85);
+  opacity: 0.30; pointer-events: none;
 }
 .s3-qmark { font-family: "Inter", sans-serif; fill: #a95fda; font-weight: 700; }
 </style>
@@ -1366,7 +1364,7 @@ tl.to("#s12-bye", { opacity: 1, duration: 0.6, ease: "power2.out" }, S[11] + 31.
 
 /* ================= v2: gerak kontinu + transisi + stock ================= */
 /* ambient */
-tl.fromTo("#bg-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "640px 640px", duration: 433, ease: "none" }, 0);
+tl.fromTo("#bg-grid", { x: 0, y: 0 }, { x: 640, y: 640, duration: 433, ease: "none" }, 0);
 tl.fromTo("#bg-grid", { opacity: 0.40 }, { opacity: 0.68, duration: 12, repeat: 35, yoyo: true, ease: "sine.inOut" }, 0);
 tl.fromTo(".b1", { x: -70, y: -30, scale: 1 }, { x: 150, y: 110, scale: 1.22, duration: 26, repeat: 15, yoyo: true, ease: "sine.inOut" }, 0);
 tl.fromTo(".b2", { x: 60, y: 40, scale: 1.08 }, { x: -130, y: -90, scale: 0.92, duration: 30.8, repeat: 13, yoyo: true, ease: "sine.inOut" }, 0);
@@ -1447,8 +1445,8 @@ tl.to("#s5-n4", { y: -7, duration: 2.4, repeat: 3, yoyo: true, ease: "sine.inOut
 tl.to("#s5-center-label", { scale: 1.06, duration: 1.8, repeat: 4, yoyo: true, transformOrigin: "50% 50%", ease: "sine.inOut" }, S[4] + 36.8);
 
 /* S6 */
-tl.to("#s6-feed-line svg path", { strokeDashoffset: -140, duration: 3, repeat: 5, ease: "none" }, S[5] + 0.9);
-tl.to("#s6-feed-line svg circle", { scale: 1.6, duration: 1.1, repeat: 6, yoyo: true, transformOrigin: "50% 50%", ease: "sine.inOut" }, S[5] + 1.2);
+tl.to(".s6-feed-line svg path", { strokeDashoffset: -140, duration: 3, repeat: 5, ease: "none" }, S[5] + 0.9);
+tl.to(".s6-feed-line svg circle", { scale: 1.6, duration: 1.1, repeat: 6, yoyo: true, transformOrigin: "50% 50%", ease: "sine.inOut" }, S[5] + 1.2);
 tl.to("#f1", { y: -7, duration: 2.5, repeat: 4, yoyo: true, ease: "sine.inOut" }, S[5] + 1.7);
 tl.to("#f3", { y: -8, duration: 2.4, repeat: 3, yoyo: true, ease: "sine.inOut" }, S[5] + 6.1);
 tl.to("#f5", { y: -7, duration: 2.3, repeat: 3, yoyo: true, ease: "sine.inOut" }, S[5] + 11.0);
