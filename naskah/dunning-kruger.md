@@ -4,16 +4,16 @@
 - **Arah konten:** psikologi + sains + filsafat (bukan cuma Dunning-Kruger)
 - **Gaya visual:** dataviz gelap minimalis (adaptasi `dataviz` dari `referensi/lemo-opuscar/` ke palet RFL)
 - **Rasio:** 1920×1080, 60fps
-- **Durasi:** long-form, estimasi **±6,5–7,5 menit** mengikuti tempo baca VO (naskah ±941 kata)
+- **Durasi:** long-form; VO terukur **432,82 dtk (7:12,82)** → composition `data-duration="433"` (naskah ±941 kata)
 - **Watermark:** logo RFL kecil di pojok kiri atas, tampil statis sepanjang video
-- **Status VO:** belum ada — naskah ini untuk direkam user
+- **Status VO:** **sudah ada** — `assets/audio/vo/dunning-kruger-vo.wav` (24 kHz mono PCM, diunggah user)
 - **Audio lain:** BGM + SFX disintesis agen (numpy), belum dibuat
 
 ## Cara rekam
 
 1. Baca **hanya bagian "Naskah polosan (siap tempel)" di paling bawah** — itu teks utuh tanpa label.
-2. Rekam satu file utuh, format WAV atau MP3, simpan ke `assets/audio/vo/dunning-kruger-vo.mp3`
-   (atau `.wav`). Sisakan hening ±1 detik di awal dan akhir rekaman.
+2. Rekam satu file utuh, format WAV atau MP3, simpan ke `assets/audio/vo/dunning-kruger-vo.wav`
+   (atau `.mp3`). Sisakan hening ±1 detik di awal dan akhir rekaman.
 3. Setelah file masuk repo, durasi diukur dengan `ffprobe`; timing tiap segmen disesuaikan
    mengikuti VO. Kalau ada kalimat yang ingin diubah, bilang saja sebelum rekam.
 4. Boleh berhenti sejenak di antar-paragraf; jeda alami membantu editor menaruh visual.
