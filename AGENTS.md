@@ -8,15 +8,15 @@ Satu pengecualian resmi (disetujui user 15 Des 2026): **SFX dan BGM instrumental
 
 ### 0.1 Profil channel & brand RFL (wajib diikuti)
 - **Channel:** RFL = **RezkyForLura** — YouTube [@rezkyforluraofc](https://www.youtube.com/@rezkyforluraofc). Nama di video: **RFL**. Repo: privat dulu; jadikan publik nanti kalau kuota Actions menipis.
-- **Topik:** sains (**topik utama**), dokumenter, kisah nyata/tragedi peristiwa, psikologi, filsafat. Bukan promo/jualan/portofolio/tutorial produk.
+- **Topik:** **psikologi, sains, dan filsafat** (fokus utama); dokumenter dan kisah nyata/tragedi peristiwa juga boleh. Bukan promo/jualan/portofolio/tutorial produk.
 - **Audiens & bahasa:** umum, **Bahasa Indonesia**, tone **santai/ngobrol** (bukan kaku/akademik berat).
-- **Format:** YouTube reguler **16:9, 1920×1080, 60fps**; durasi fleksibel per konten (15–300 detik sesuai batas HyperFrames); upload ad-hoc.
+- **Format:** YouTube reguler **16:9, 1920×1080, 60fps**; durasi fleksibel per konten — short 15–300 detik, **long-form 6–8 menit (360–480 detik) diizinkan**; upload ad-hoc.
 - **Audio:** VO 100% dari user + BGM + SFX (SFX/BGM boleh disintesis agen). Belum ada VO → tanya user dulu.
 - **Logo & brand:** file di `assets/images/brand/` — `rfl-logo.svg`, `rfl-logo-800.png` (avatar YouTube), `rfl-logo-1024.png`, `rfl-logo-512.png`, `rfl-logo-original-176.jpg`. Logo dipakai sebagai avatar channel; **tidak ada intro/outro tetap**. **Watermark pojok kiri atas SELALU ada di setiap video** (logo kecil, rekomendasi tinggi ±40–48px di kanvas 1920×1080, margin ±40px, tidak menutupi teks penting, tampil statis sepanjang video).
 - **Palet gelap minimalis (dari logo):** background `#1d1d1d`, teks utama `#ffffff`, abu terang `#bebebe`, abu gelap `#767676`, aksen ungu `#8529b0`. Font: sans bersih — Inter tersedia di `assets/runtime/motionmaxxing/fonts/InterVariable.woff2` (atau font bersih lain yang tersedia).
 - **CTA:** belum ditentukan — jangan karang CTA tetap; tanya user kalau perlu. Kontak/email channel: `rezkyforlura@gmail.com`.
 - **Referensi tema/gaya visual:** `referensi/lemo-opuscar/README.md` — katalog **99 gaya film** (Lemo-Opuscar, CC BY-NC 4.0) + semua `STYLE.md` di `referensi/lemo-opuscar/styles/`. Pilih gaya yang cocok dengan topik (lihat rekomendasi di README), ambil bahasa visualnya, adaptasi ke palet RFL + HyperFrames 60fps; jangan menyalin demo/cerita, dan hindari gaya bertanda ✦ (butuh image generator). Baca `referensi/lemo-opuscar/DIRECTOR.md` untuk alur direkting.
-- **Video pertama:** **Dunning-Kruger Effect** (usulan & disetujui user 21 Des 2026) — gaya dataviz gelap minimalis, durasi ikut VO, naskah sudah ada di `naskah/dunning-kruger.md` (menunggu user rekam VO). Jangan mulai menulis composition sebelum file VO ada di `assets/audio/vo/` (durasi wajib diukur dengan `ffprobe`).
+- **Video pertama:** long-form **6–8 menit** — judul kerja *Puncak Merasa Paling Benar: Dunning-Kruger, Sains, dan Filsafat Ketidaktahuan*. Arah: psikologi + sains + filsafat, gaya dataviz gelap minimalis. Naskah di `naskah/dunning-kruger.md` (12 segmen, ±941 kata, estimasi ±6,5–7,5 menit, sudah ada **naskah polosan** di paling bawah), menunggu user rekam VO. Jangan mulai menulis composition sebelum file VO ada di `assets/audio/vo/` (durasi wajib diukur dengan `ffprobe`).
 
 ---
 
@@ -41,7 +41,7 @@ rezkyforlura/
 ├── compositions/          # satu video = satu .html, JANGAN bikin repo baru
 ├── history/               # composition yang sudah ter-render (diarsipkan otomatis oleh CI)
 ├── film/                  # STORYBOARD.md + NOTE.md per film
-├── naskah/                # naskah VO (teks) yang dibuat agen, untuk kamu rekam
+├── naskah/                # naskah VO (teks) untuk kamu rekam; WAJIB diakhiri naskah polosan
 ├── scripts/               # generator SFX/BGM lokal (numpy)
 ├── assets/
 │   ├── audio/vo/          # voiceover, diunggah manual oleh user
@@ -124,6 +124,10 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
 ### 4.4 Urutan eksekusi (setelah rencana disetujui)
 1. Kalau perlu naskah: tulis `naskah/<nama>.md` — per segmen, dengan perkiraan durasi
    (bahasa Indonesia ±150 kata/menit, jadi ±2,5 kata per detik).
+   **WAJIB — aturan baru (21 Des 2026):** bagian **paling bawah** file harus berupa
+   `## Naskah polosan (siap tempel)` yang berisi **hanya teks VO utuh siap rekam** —
+   tanpa label segmen, catatan visual, tanda kutip blok, bullet, atau instruksi lain.
+   User harus bisa blok-copy bagian itu langsung untuk dibaca saat merekam.
 2. Tulis `compositions/<nama>.html` sesuai aturan bagian 5.
 3. **Ukur audio dengan `ffprobe`**, jangan menebak durasi:
    ```bash
@@ -145,7 +149,7 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
 
 ### HyperFrames
 - Perintah render wajib pakai: `--fps 60 --quality high --workers 1`.
-- Target: **1920×1080, 60fps, 15–300 detik**.
+- Target: **1920×1080, 60fps, 15–600 detik**. Short 15–300 detik; **long-form 6–8 menit diizinkan**. Render long-form tetap hanya di CI — perkirakan waktu render lebih lama dan jangan pernah render di laptop.
 - Tidak perlu 4K, tidak perlu simulasi 3D fisik berat; motion graphics Three.js boleh.
 - Audio dipasang lewat `<audio id="soundtrack">` (atau tag audio lain), HyperFrames yang mux.
 - **File audio yang dirujuk wajib sudah ada di repo sebelum push.** Jangan mengarang nama file.
@@ -189,6 +193,7 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
 - ❌ Memakai Earshot sebagai generator audio; dia hanya untuk QA.
 - ❌ Menulis composition sebelum rencana singkat disetujui user (kecuali user bilang "lanjut saja").
 - ❌ Menebak durasi audio — selalu ukur dengan `ffprobe`.
+- ❌ Naskah tanpa bagian `## Naskah polosan (siap tempel)` di paling bawah.
 - ❌ Menanyakan pertanyaan terbuka yang mewajibkan user mengetik esai; pakai `question` dengan pilihan.
 
 ---
@@ -196,6 +201,7 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
 ## 7. Definisi Selesai (DoD)
 Sebuah tugas dianggap selesai kalau **semua** ini terpenuhi:
 - [ ] Composition ada di `compositions/`, `npx hyperframes lint` lolos.
+- [ ] Naskah (kalau ada) diakhiri `## Naskah polosan (siap tempel)` di paling bawah.
 - [ ] Semua file audio yang dirujuk **benar-benar ada** di `assets/audio/` dan sudah di-commit.
 - [ ] `earshot critique` tidak berverdict `not launch-grade` (kalau Earshot dipakai).
 - [ ] Sudah push, GitHub Actions render sukses, Artifact bisa diunduh.

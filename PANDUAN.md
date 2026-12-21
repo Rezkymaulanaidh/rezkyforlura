@@ -26,6 +26,9 @@ pilih, tidak perlu mengetik panjang).
 1. **Menampilkan rencana dulu** — maksimal 10 baris: judul, durasi, urutan adegan, teks di
    layar, status audio. Kamu setujui atau koreksi sebelum HTML ditulis.
 2. **Kalau belum ada VO:** menulis naskah di `naskah/<nama>.md` dan minta kamu rekam.
+   Naskah selalu diakhiri bagian **"Naskah polosan (siap tempel)"** di paling bawah — teks VO
+   utuh tanpa label, tinggal blok-copy dan baca saat merekam. Video bisa short, atau long-form
+   **6–8 menit** untuk topik psikologi/sains/filsafat.
 3. **Menulis composition** di `compositions/<nama>.html`.
 4. **Lint** sampai 0 error.
 5. **QA audio** dengan Earshot kalau ada audio kustom (verdict `not launch-grade` = tidak di-push).
@@ -260,9 +263,13 @@ lalu taruh hasilnya di repo.
   **Watermark pojok kiri atas selalu ada di setiap video** (logo kecil ±40–48px, margin ±40px,
   statis sepanjang video, tidak menutupi teks penting); tidak ada intro/outro tetap.
 - **Profil channel:** RFL (RezkyForLura), YouTube `@rezkyforluraofc`, kontak
-  `rezkyforlura@gmail.com`. Topik utama **sains**; juga dokumenter, kisah nyata/tragedi,
-  psikologi, filsafat. Bahasa Indonesia, tone santai, 16:9 1920×1080 60fps, durasi fleksibel.
-  Belum ada intro/outro tetap; CTA belum ditentukan; video pertama belum ditentukan.
+  `rezkyforlura@gmail.com`. Fokus utama **psikologi, sains, filsafat**; juga dokumenter dan
+  kisah nyata/tragedi. Bahasa Indonesia, tone santai, 16:9 1920×1080 60fps, durasi fleksibel
+  (short atau long-form 6–8 menit). Belum ada intro/outro tetap; CTA belum ditentukan.
+  Video pertama: *Puncak Merasa Paling Benar: Dunning-Kruger, Sains, dan Filsafat
+  Ketidaktahuan* — naskah long-form ±941 kata di `naskah/dunning-kruger.md`, menunggu VO.
+- **Naskah wajib:** setiap file naskah diakhiri `## Naskah polosan (siap tempel)` berisi teks
+  VO utuh tanpa label/visual/catatan, supaya user bisa langsung copy-paste untuk merekam.
 - **Referensi gaya visual:** `referensi/lemo-opuscar/` — katalog lengkap **99 gaya film**
   (README Indonesia + `catalog.json` + semua `STYLE.md` + `DIRECTOR.md` + `TECHNIQUE.md`).
   Lisensi dokumen CC BY-NC 4.0 (non-komersial, wajib atribusi) — lihat
