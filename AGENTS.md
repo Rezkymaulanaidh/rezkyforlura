@@ -16,7 +16,7 @@ Satu pengecualian resmi (disetujui user 15 Des 2026): **SFX dan BGM instrumental
 - **Palet gelap minimalis (dari logo):** background `#1d1d1d`, teks utama `#ffffff`, abu terang `#bebebe`, abu gelap `#767676`, aksen ungu `#8529b0`. Font: sans bersih — Inter tersedia di `assets/runtime/motionmaxxing/fonts/InterVariable.woff2` (atau font bersih lain yang tersedia).
 - **CTA:** belum ditentukan — jangan karang CTA tetap; tanya user kalau perlu. Kontak/email channel: `rezkyforlura@gmail.com`.
 - **Referensi tema/gaya visual:** `referensi/lemo-opuscar/README.md` — katalog **99 gaya film** (Lemo-Opuscar, CC BY-NC 4.0) + semua `STYLE.md` di `referensi/lemo-opuscar/styles/`. Pilih gaya yang cocok dengan topik (lihat rekomendasi di README), ambil bahasa visualnya, adaptasi ke palet RFL + HyperFrames 60fps; jangan menyalin demo/cerita, dan hindari gaya bertanda ✦ (butuh image generator). Baca `referensi/lemo-opuscar/DIRECTOR.md` untuk alur direkting.
-- **Video pertama:** belum ditentukan (user bilang "nanti"). Jangan mulai menulis composition sebelum user minta.
+- **Video pertama:** **Dunning-Kruger Effect** (usulan & disetujui user 21 Des 2026) — gaya dataviz gelap minimalis, durasi ikut VO, naskah sudah ada di `naskah/dunning-kruger.md` (menunggu user rekam VO). Jangan mulai menulis composition sebelum file VO ada di `assets/audio/vo/` (durasi wajib diukur dengan `ffprobe`).
 
 ---
 
