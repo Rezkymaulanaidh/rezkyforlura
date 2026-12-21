@@ -141,6 +141,58 @@ jobs:
             --workers "$HF_WORKERS" \
             --strict
 
+      - id: audio
+        name: Deteksi audio di composition
+        shell: bash
+        run: |
+          if grep -q 'assets/audio/' "${{ matrix.composition }}"; then
+            echo "has_audio=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_audio=false" >> "$GITHUB_OUTPUT"
+            echo "Composition tanpa audio — QA Earshot dilewati."
+          fi
+
+      - name: Siapkan Python untuk QA audio
+        if: steps.audio.outputs.has_audio == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache model Earshot
+        if: steps.audio.outputs.has_audio == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/earshot
+          key: earshot-models-${{ runner.os }}-v1
+          restore-keys: |
+            earshot-models-${{ runner.os }}-
+
+      - name: Pasang Earshot (QA audio)
+        if: steps.audio.outputs.has_audio == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+          earshot doctor --fetch
+
+      - name: QA audio Earshot
+        if: steps.audio.outputs.has_audio == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa
+          name="${{ steps.meta.outputs.name }}"
+          earshot critique "out/${name}.mp4" --out "qa/${name}.json" | tee "qa/${name}.txt"
+          verdict="$(jq -r '.verdict // "n.a."' "qa/${name}.json")"
+          echo "### Verdict Earshot: \`${verdict}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verdict Earshot: ${verdict}"
+          if [ "$verdict" = "not launch-grade" ]; then
+            echo "::error::QA audio gagal: verdict not launch-grade. Video tidak diunggah dan tidak diarsipkan."
+            exit 1
+          fi
+
       - name: Unggah artifact
         uses: actions/upload-artifact@v4
         with:

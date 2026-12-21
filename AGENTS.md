@@ -6,6 +6,18 @@ Direktori kerja adalah repo GitHub **privat** khusus channel **rezkyforlura**. R
 Laptop ini hanya untuk **nulis kode dan git**. Tidak merender video, tidak membuat TTS/voiceover.
 Satu pengecualian resmi (disetujui user 15 Des 2026): **SFX dan BGM instrumental boleh disintesis lokal dengan numpy** (lihat bagian 5).
 
+### 0.1 Profil channel & brand RFL (wajib diikuti)
+- **Channel:** RFL = **RezkyForLura** — YouTube [@rezkyforluraofc](https://www.youtube.com/@rezkyforluraofc). Nama di video: **RFL**. Repo: privat dulu; jadikan publik nanti kalau kuota Actions menipis.
+- **Topik:** sains (**topik utama**), dokumenter, kisah nyata/tragedi peristiwa, psikologi, filsafat. Bukan promo/jualan/portofolio/tutorial produk.
+- **Audiens & bahasa:** umum, **Bahasa Indonesia**, tone **santai/ngobrol** (bukan kaku/akademik berat).
+- **Format:** YouTube reguler **16:9, 1920×1080, 60fps**; durasi fleksibel per konten (15–300 detik sesuai batas HyperFrames); upload ad-hoc.
+- **Audio:** VO 100% dari user + BGM + SFX (SFX/BGM boleh disintesis agen). Belum ada VO → tanya user dulu.
+- **Logo & brand:** file di `assets/images/brand/` — `rfl-logo.svg`, `rfl-logo-800.png` (avatar YouTube), `rfl-logo-1024.png`, `rfl-logo-512.png`, `rfl-logo-original-176.jpg`. Logo dipakai sebagai avatar channel; **tidak ada intro/outro tetap**. Soal watermark pojok: user sempat jawab dua hal (Q11 "watermark pojok", Q15 "cuma avatar") — default-nya jangan pasang watermark kecuali user minta; jangan bikin intro/outro.
+- **Palet gelap minimalis (dari logo):** background `#1d1d1d`, teks utama `#ffffff`, abu terang `#bebebe`, abu gelap `#767676`, aksen ungu `#8529b0`. Font: sans bersih — Inter tersedia di `assets/runtime/motionmaxxing/fonts/InterVariable.woff2` (atau font bersih lain yang tersedia).
+- **CTA:** belum ditentukan — jangan karang CTA tetap; tanya user kalau perlu. Kontak/email channel: `rezkyforlura@gmail.com`.
+- **Referensi tema/gaya visual:** `referensi/lemo-opuscar/README.md` — katalog **99 gaya film** (Lemo-Opuscar, CC BY-NC 4.0) + semua `STYLE.md` di `referensi/lemo-opuscar/styles/`. Pilih gaya yang cocok dengan topik (lihat rekomendasi di README), ambil bahasa visualnya, adaptasi ke palet RFL + HyperFrames 60fps; jangan menyalin demo/cerita, dan hindari gaya bertanda ✦ (butuh image generator). Baca `referensi/lemo-opuscar/DIRECTOR.md` untuk alur direkting.
+- **Video pertama:** belum ditentukan (user bilang "nanti"). Jangan mulai menulis composition sebelum user minta.
+
 ---
 
 ## 1. Pembagian tugas inti (hafalkan)
@@ -35,9 +47,11 @@ rezkyforlura/
 │   ├── audio/vo/          # voiceover, diunggah manual oleh user
 │   ├── audio/sfx/         # SFX, diunggah manual oleh user
 │   ├── audio/bgm/         # musik latar, diunggah manual oleh user
-│   ├── images/
+│   ├── images/brand/      # logo RFL (svg + png 1024/800/512 + asli 176)
 │   ├── runtime/           # runtime motionmaxxing (motion.js + GSAP + font)
 │   └── fonts/
+├── referensi/
+│   └── lemo-opuscar/      # katalog 99 gaya visual + semua STYLE.md (referensi internal)
 ├── .agents/skills/        # hasil `npx skills add` (dibaca OpenCode); target selalu .agents/skills
 ├── package.json
 ├── opencode.json
@@ -117,7 +131,7 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
    ```
    Set `data-duration` root = durasi VO (dibulatkan ke atas) dan sesuaikan `data-start` tiap segmen.
 4. `npm run lint` → wajib 0 error sebelum lanjut.
-5. **QA audio** kalau ada audio kustom: `earshot critique` (lihat bagian 5).
+5. **QA audio** kalau ada audio kustom: `earshot critique` (lihat bagian 5). Di CI, QA ini berjalan otomatis pada MP4 hasil render sebelum artifact diunggah.
 6. `git add . && git commit && git push`.
 7. Actions merender hanya composition yang berubah; hasil di Artifacts, retensi 7 hari.
    Setelah render sukses, job `archive` memindahkan composition itu ke `history/`
@@ -151,7 +165,8 @@ Jangan tanya hal yang bisa kamu putuskan sendiri (nama variabel, warna hex, easi
 ### Earshot (QA audio)
 - **CPU-only, tanpa GPU. MIT. Tapi TIDAK ringan:** `critique`/`describe`/`match` butuh extra `listen` (torch + transformers + librosa) dan model ~2.2 GB di disk; tiap panggilan CLI load model 20–40 detik. Di laptop 6GB ini: **jalankan di CI**.
 - Perintah kunci: `earshot critique <file> [--video <file>]` (scorecard), `earshot describe <file>` (tag + pengukuran), `earshot match <file> "<deskripsi>"` (kecocokan), `earshot measure <file>` (LUFS/true peak, tanpa model).
-- **Gerbang QA**: sebelum push, jalankan `earshot critique`; verdict yang ada hanya `launch-grade` / `needs work` / `not launch-grade` / `n.a.` — **kalau verdict `not launch-grade`, jangan push dan laporkan ke user.** (Tidak ada verdict bernama `off`.)
+- **Gerbang QA**: verdict `critique` = `launch-grade` / `close` / `needs work` / `not launch-grade` / `n.a.` — **kalau verdict `not launch-grade`, jangan push dan laporkan ke user.** Tidak ada verdict `off`. (Versi Earshot baru menambah `close` dan `needs work`; keduanya lolos gerbang minimal, tapi laporkan temuannya.)
+- **Otomatis di CI**: job `render` di `.github/workflows/render.yml` mendeteksi `assets/audio/` di composition; kalau ada audio, ia memasang Earshot, menjalankan `earshot critique` pada MP4 hasil render, dan **gagal sebelum upload/arsip** jika verdict `not launch-grade`. Composition tanpa audio melewati QA ini. Cache model Earshot disimpan di Actions cache.
 - Verdict `match` hanya `strong` / `plausible` / `weak` / `no match` — jangan diklaim sebagai gerbang build.
 - Earshot **tidak** dipakai untuk membuat audio di pipeline ini; hanya untuk QA. Larangan keras: **jangan pernah** menjalankan `earshot make`, `make_set`, `build`, atau `sfx render` — itu generator SFX, bertabrakan dengan aturan "audio selalu dari user".
 

@@ -177,8 +177,13 @@ Di CI: `hyperframes render -c compositions/<nama>.html --output out/<nama>.mp4 -
 
 ## 6. QA audio (Earshot)
 
-Berat: butuh extra `listen` (torch + transformers + librosa) dan model ~2.2 GB, 20–40 detik per
-panggilan. Di laptop 6 GB sebaiknya dijalankan di CI atau mesin lain.
+**Otomatis di CI:** saat composition memuat audio (`assets/audio/`), job `render` menjalankan
+`earshot critique` pada MP4 hasil render. Jika verdict `not launch-grade`, job gagal —
+video tidak diunggah sebagai artifact dan composition tidak diarsipkan. Composition tanpa
+audio melewati tahap ini.
+
+Berat kalau dijalankan lokal: butuh extra `listen` (torch + transformers + librosa) dan model
+~2.2 GB, 20–40 detik per panggilan. Di laptop 6 GB sebaiknya andalkan CI atau mesin lain.
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -195,8 +200,8 @@ earshot match    assets/audio/sfx/whoosh.wav "whoosh lembut"
 earshot measure  assets/audio/vo/intro-pembuka.wav   # LUFS/true peak, tanpa model
 ```
 
-Gerbang QA: verdict `critique` = `launch-grade` / `needs work` / `not launch-grade` / `n.a.`.
-**`not launch-grade` → jangan push.** Tidak ada verdict `off`.
+Gerbang QA: verdict `critique` = `launch-grade` / `close` / `needs work` / `not launch-grade` / `n.a.`.
+**`not launch-grade` → jangan push / CI gagal.** Tidak ada verdict `off`.
 
 **Dilarang:** `earshot make`, `make_set`, `build`, `sfx render` — itu generator SFX.
 
@@ -247,6 +252,22 @@ lalu taruh hasilnya di repo.
   `media-use`, `earshot`, `real-sound`. Bagian audio dari `media-use`/`real-sound`/`earshot`
   **dilarang** dipakai untuk generate audio.
 - `media-use` hanya untuk aset visual (gambar, ikon, logo).
+- **Logo & brand RFL** ada di `assets/images/brand/`:
+  `rfl-logo.svg` (vektor), `rfl-logo-800.png` (avatar YouTube), `rfl-logo-1024.png`,
+  `rfl-logo-512.png`, dan `rfl-logo-original-176.jpg` (file asli dari user).
+  Palet gelap minimalis: background `#1d1d1d`, putih `#ffffff`, abu `#bebebe` / `#767676`,
+  aksen ungu `#8529b0`. Font Inter tersedia di `assets/runtime/motionmaxxing/fonts/`.
+- **Profil channel:** RFL (RezkyForLura), YouTube `@rezkyforluraofc`, kontak
+  `rezkyforlura@gmail.com`. Topik utama **sains**; juga dokumenter, kisah nyata/tragedi,
+  psikologi, filsafat. Bahasa Indonesia, tone santai, 16:9 1920×1080 60fps, durasi fleksibel.
+  Belum ada intro/outro tetap; CTA belum ditentukan; video pertama belum ditentukan.
+- **Referensi gaya visual:** `referensi/lemo-opuscar/` — katalog lengkap **99 gaya film**
+  (README Indonesia + `catalog.json` + semua `STYLE.md` + `DIRECTOR.md` + `TECHNIQUE.md`).
+  Lisensi dokumen CC BY-NC 4.0 (non-komersial, wajib atribusi) — lihat
+  `referensi/lemo-opuscar/LICENSE-NOTICE.md`.
+- **QA audio otomatis:** job `render` di `.github/workflows/render.yml` menjalankan
+  `earshot critique` pada MP4 jika composition memakai audio; verdict `not launch-grade`
+  menggagalkan job sebelum artifact diunggah dan sebelum composition diarsipkan.
 
 Perintah yang **tidak** dijalankan di laptop ini:
 `hyperframes render`, `earshot make`, `earshot make_set`, `earshot build`, `earshot sfx render`.
