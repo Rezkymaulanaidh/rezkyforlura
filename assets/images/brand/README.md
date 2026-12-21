@@ -31,4 +31,3 @@ Font: Inter (`assets/runtime/motionmaxxing/fonts/InterVariable.woff2`) atau sans
 - Tidak ada intro/outro tetap. Watermark pojok opsional kalau user minta (pakai logo kecil, jangan menutupi teks penting).
 - Teks di video: nama channel **RFL**, bahasa Indonesia, tone santai.
 - Jangan mengubah warna huruf/titik atau menambah efek bayangan tanpa persetujuan user.
-
