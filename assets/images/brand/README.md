@@ -28,6 +28,6 @@ Font: Inter (`assets/runtime/motionmaxxing/fonts/InterVariable.woff2`) atau sans
 ## Pemakaian
 
 - Avatar channel: `rfl-logo-800.png`.
-- Tidak ada intro/outro tetap. Watermark pojok opsional kalau user minta (pakai logo kecil, jangan menutupi teks penting).
+- Tidak ada intro/outro tetap. **Watermark pojok kiri atas selalu ada di setiap video**: pakai logo kecil (rekomendasi `rfl-logo-512.png` atau SVG, tinggi ±40–48px di kanvas 1920×1080, margin ±40px), statis sepanjang video, jangan menutupi teks penting.
 - Teks di video: nama channel **RFL**, bahasa Indonesia, tone santai.
 - Jangan mengubah warna huruf/titik atau menambah efek bayangan tanpa persetujuan user.

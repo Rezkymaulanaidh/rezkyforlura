@@ -257,6 +257,8 @@ lalu taruh hasilnya di repo.
   `rfl-logo-512.png`, dan `rfl-logo-original-176.jpg` (file asli dari user).
   Palet gelap minimalis: background `#1d1d1d`, putih `#ffffff`, abu `#bebebe` / `#767676`,
   aksen ungu `#8529b0`. Font Inter tersedia di `assets/runtime/motionmaxxing/fonts/`.
+  **Watermark pojok kiri atas selalu ada di setiap video** (logo kecil ±40–48px, margin ±40px,
+  statis sepanjang video, tidak menutupi teks penting); tidak ada intro/outro tetap.
 - **Profil channel:** RFL (RezkyForLura), YouTube `@rezkyforluraofc`, kontak
   `rezkyforlura@gmail.com`. Topik utama **sains**; juga dokumenter, kisah nyata/tragedi,
   psikologi, filsafat. Bahasa Indonesia, tone santai, 16:9 1920×1080 60fps, durasi fleksibel.
