@@ -2,6 +2,7 @@ name: render
 
 # Hanya composition yang BERUBAH yang dirender.
 # Laptop tidak merender apa pun — semua encoding di sini.
+# Jika composition memakai audio, QA Earshot otomatis berjalan sebelum artifact diunggah.
 
 on:
   push:
