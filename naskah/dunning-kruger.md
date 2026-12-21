@@ -6,8 +6,8 @@
 - **Rasio:** 1920×1080, 60fps
 - **Durasi:** long-form; VO terukur **432,82 dtk (7:12,82)** → composition `data-duration="433"` (naskah ±941 kata)
 - **Watermark:** logo RFL kecil di pojok kiri atas, tampil statis sepanjang video
-- **Status VO:** **sudah ada** — `assets/audio/vo/dunning-kruger-vo.wav` (24 kHz mono PCM, diunggah user)
-- **Audio lain:** BGM + SFX disintesis agen (numpy), belum dibuat
+- **Status VO:** **sudah ada** — `assets/audio/vo/dunning-kruger-vo.wav` (24 kHz mono PCM, diunggah user); master ternormalisasi di `assets/audio/vo/dunning-kruger-vo-master.wav` (48 kHz mono, -15 LUFS)
+- **Audio lain:** BGM + SFX disintesis agen (numpy) via `scripts/synth-dunning-kruger-audio.py`; BGM `assets/audio/bgm/dunning-kruger-bgm.mp3`, 12 SFX `assets/audio/sfx/dk-*.wav`
 
 ## Cara rekam
 
@@ -194,6 +194,25 @@ Kalau dibaca lebih lambat (±2,2 kata/detik), totalnya sekitar 7,5 menit.
 **Visual:** kamera pull-back menampilkan seluruh kurva; dua titik ungu berdenyut di puncak dan lembah; horizon gelap terbuka; watermark RFL tetap di pojok kiri atas. Tidak ada CTA tetap (menunggu keputusan user).
 
 **SFX/BGM:** musik turun ke pulse rendah; satu tick penutup; akhir pendek (≤1 dtk), tanpa hening panjang.
+
+---
+
+## Cue audio (global, detik)
+
+- **VO:** `dunning-kruger-vo-master.wav` 0.00–432.82 · **BGM:** `dunning-kruger-bgm.mp3` 0.00–432.82 (72 BPM ambience, rendah di bawah VO)
+- **SFX (`dk-*.wav`), sesuai urutan di `compositions/dunning-kruger.html`:**
+  - S1 0–32.5: whoosh 0.6 · tick 1.15 / 5.15 / 8.75 · sub 16.7 · tick-hi 17.2 · plonk-soft 19.2 · blip 21.1
+  - S2 32.5–68.7: whoosh 32.8 · tick 36.5 / 41.1 / 45.7 · plonk 50.55 · tick-hi 55.55 · blip 64.05
+  - S3 68.7–99.9: whoosh 69.0 · scratch 71.2 · tick 77.95 · plonk-soft 85.0 · sub 93.1
+  - S4 99.9–139.2: whoosh 100.0 · tick 101.2 · plonk-soft 104.1 · tick-hi 110.3 · blip 118.3 · scratch 128.0 · tick 133.9
+  - S5 139.2–182.1: whoosh 139.4 · tick 147.6 / 157.0 / 164.6 / 173.6 · chord 175.4
+  - S6 182.1–214.7: blip 183.1 / 187.6 / 194.1 · tick 201.0 · whoosh 205.0 · tick-hi 211.6
+  - S7 214.7–256.7: whoosh 214.9 · tick 217.2 / 219.3 / 222.1 · error 234.8 · chord 240.2 · plonk 243.8 · tick-hi 249.2
+  - S8 256.7–300.2: sub 256.9 · tick 261.0 / 265.8 · plonk-soft 272.9 · whoosh 284.1 · sub 285.4 · shimmer 291.4 · chord 295.2
+  - S9 300.2–333.6: chord 300.9 · tick 311.2 / 311.6 / 312.0 · flip 322.8 · blip 326.4
+  - S10 333.6–367.6: whoosh 333.9 · tick 337.8 / 342.8 · blip 345.9 · tick 355.2 / 356.5 / 357.8 / 358.9 / 359.8
+  - S11 367.6–399.1: whoosh 367.9 · tick 369.9 / 374.9 / 380.2 / 386.1 / 392.8 · chord 397.3
+  - S12 399.1–433.0: whoosh 399.3 · sub 399.4 · plonk-soft 409.2 · tick 415.0 · chord 421.9 · blip 431.2
 
 ---
 

@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Puncak Merasa Paling Benar — RFL</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+@font-face {
+  font-family: "Inter";
+  src: url("assets/runtime/motionmaxxing/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --bg: #1d1d1d;
+  --ink: #ffffff;
+  --soft: #bebebe;
+  --mute: #8b8b8b;
+  --line: #363636;
+  --panel: #232323;
+  --accent: #8529b0;
+  --accent-2: #a95fda;
+  --accent-3: #c79be8;
+  --red: #b54848;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  width: 1920px; height: 1080px;
+  font-family: "Inter", sans-serif; color: var(--ink);
+  background:
+    radial-gradient(1150px 680px at 80% 8%, rgba(133, 41, 176, 0.13), transparent 62%),
+    radial-gradient(900px 620px at 10% 95%, rgba(255, 255, 255, 0.04), transparent 64%),
+    #1d1d1d;
+}
+#bg-grid {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.scene { position: absolute; inset: 0; overflow: hidden; z-index: 10; }
+.wrap { position: absolute; left: 200px; right: 200px; top: 130px; bottom: 120px; }
+.eyebrow {
+  position: absolute; left: 0; top: 0;
+  font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--mute); font-weight: 600; white-space: nowrap;
+}
+.h2 {
+  position: absolute; left: 0; top: 42px;
+  font-size: 68px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 750;
+  color: var(--ink); white-space: nowrap;
+}
+.sub { font-size: 30px; line-height: 1.4; color: var(--soft); }
+.accent-soft { color: var(--accent-3); }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 20px; border-radius: 999px;
+  border: 1px solid #3d3d3d; background: rgba(255, 255, 255, 0.035);
+  font-size: 24px; color: var(--soft); white-space: nowrap;
+}
+.pill-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
+#wm {
+  position: absolute; left: 40px; top: 40px; z-index: 60;
+  width: 95px; height: 44px; pointer-events: none;
+}
+#wm img { width: 100%; height: 100%; object-fit: contain; display: block; }
+#progress {
+  position: absolute; left: 0; bottom: 0; width: 1920px; height: 5px;
+  z-index: 55; pointer-events: none; background: rgba(255, 255, 255, 0.06);
+}
+#progress-line {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 5px;
+  background: linear-gradient(90deg, #8529b0, #b96be2);
+  transform-origin: 0 50%;
+}
+
+/* ---------- S1 ---------- */
+.s1-eyebrow { position: absolute; left: 0; top: 0; }
+.s1-left { position: absolute; left: 0; top: 150px; width: 840px; }
+.s1-kicker { font-size: 24px; color: var(--mute); letter-spacing: 0.06em; margin-bottom: 22px; }
+.s1-title { font-size: 98px; line-height: 1.03; letter-spacing: -0.04em; font-weight: 780; }
+.s1-title .accent-soft { display: inline-block; }
+.s1-sub { margin-top: 34px; font-size: 32px; color: var(--soft); letter-spacing: 0.01em; }
+.s1-right { position: absolute; left: 900px; top: 12px; width: 620px; height: 780px; }
+.s1-card {
+  position: absolute; left: 0; width: 620px; height: 116px; padding: 20px 24px;
+  background: #242424; border: 1px solid #373737; border-radius: 18px;
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+}
+.s1-card-top { display: flex; align-items: center; gap: 14px; }
+.s1-avatar { width: 34px; height: 34px; border-radius: 50%; background: #3d3d3d; flex: none; }
+.s1-avatar.v2 { background: #4a3a55; }
+.s1-avatar.v3 { background: #353a44; }
+.s1-user { font-size: 19px; color: var(--mute); letter-spacing: 0.04em; }
+.s1-meter { margin-left: auto; display: flex; gap: 5px; align-items: center; }
+.s1-meter i { display: block; width: 8px; height: 18px; border-radius: 3px; background: #4a4a4a; }
+.s1-meter i.on { background: var(--accent-2); }
+.s1-card-text { font-size: 27px; color: var(--soft); line-height: 1.3; }
+.s1-mini {
+  position: absolute; left: 0; top: 412px; width: 620px; height: 320px;
+  background: #202020; border: 1px solid #333; border-radius: 20px; padding: 22px;
+}
+.s1-mini svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ---------- S2 ---------- */
+.s2-sub { position: absolute; left: 0; top: 128px; color: var(--soft); font-size: 30px; }
+.s2-chart {
+  position: absolute; left: 0; top: 200px; width: 940px; height: 610px;
+  background: rgba(255, 255, 255, 0.018); border: 1px solid #303030; border-radius: 22px;
+  padding: 26px;
+}
+.s2-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s2-panel { position: absolute; left: 990px; top: 204px; width: 530px; }
+.s2-method {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: 30px 32px;
+}
+.s2-method-label { font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin-bottom: 18px; }
+.s2-method p { font-size: 28px; line-height: 1.45; color: var(--soft); }
+.s2-method hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.s2-quote { font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.s2-quote small { display: block; margin-top: 12px; font-size: 21px; font-weight: 500; color: var(--mute); letter-spacing: 0; }
+.s2-foot { margin-top: 24px; font-size: 21px; line-height: 1.45; color: #7d7d7d; }
+
+/* ---------- S3 ---------- */
+.s3-diagram { position: absolute; left: 0; top: 196px; width: 880px; height: 630px; }
+.s3-diagram svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s3-right { position: absolute; left: 930px; top: 214px; width: 590px; }
+.s3-meta-label { font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; margin-bottom: 14px; }
+.s3-meta-title { font-size: 46px; line-height: 1.16; font-weight: 720; letter-spacing: -0.025em; }
+.s3-meta-body { margin-top: 18px; font-size: 29px; line-height: 1.5; color: var(--soft); }
+.s3-statement {
+  position: absolute; left: 0; top: 442px; width: 590px;
+  font-size: 48px; line-height: 1.14; font-weight: 740; letter-spacing: -0.03em;
+}
+.s3-statement .accent-soft { display: inline; }
+
+/* ---------- S4 ---------- */
+.s4-chart { position: absolute; left: 0; top: 196px; width: 942px; height: 630px; }
+.s4-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s4-side { position: absolute; left: 990px; top: 210px; width: 530px; display: flex; flex-direction: column; gap: 20px; }
+.s4-note { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; }
+.s4-note h3 { font-size: 23px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); font-weight: 650; margin-bottom: 14px; }
+.s4-note p { font-size: 28px; line-height: 1.42; color: var(--soft); }
+.s4-note strong { color: var(--ink); font-weight: 650; }
+.s4-warn { border-color: #4a3555; background: #241f29; }
+.s4-warn h3 { color: var(--accent-3); }
+.s4-debate { font-size: 22px; line-height: 1.45; color: #9a9a9a; padding: 0 6px; }
+/* ---------- S5 ---------- */
+.s5-svg { position: absolute; left: 0; top: 160px; width: 1520px; height: 655px; }
+.s5-svg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s5-node-label { font-size: 30px; font-weight: 680; fill: #ffffff; letter-spacing: -0.01em; }
+.s5-node-sub { font-size: 22px; fill: #9d9d9d; }
+
+/* ---------- S6 ---------- */
+.s6-left { position: absolute; left: 0; top: 212px; width: 760px; }
+.s6-lead { font-size: 34px; line-height: 1.42; color: var(--soft); margin-bottom: 16px; }
+.s6-lead strong { color: var(--ink); font-weight: 680; }
+.s6-punch {
+  margin-top: 34px; padding-left: 26px; border-left: 4px solid var(--accent);
+  font-size: 44px; line-height: 1.2; font-weight: 730; letter-spacing: -0.025em;
+}
+.s6-feed {
+  position: absolute; left: 880px; top: 12px; width: 640px; height: 800px;
+  border-left: 1px solid #333; overflow: hidden; padding-left: 50px;
+}
+.s6-feed-label {
+  position: absolute; left: 50px; top: 4px; font-size: 20px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--mute); font-weight: 600; z-index: 3;
+}
+.s6-feed-line { position: absolute; left: 50px; top: 60px; width: 560px; height: 700px; opacity: 0.5; }
+.s6-feed-line svg { width: 100%; height: 100%; display: block; }
+.s6-fcard {
+  position: absolute; left: 50px; width: 560px; padding: 24px 28px;
+  background: #242424; border: 1px solid #383838; border-radius: 20px;
+  font-size: 30px; font-weight: 620; letter-spacing: -0.01em; z-index: 2;
+}
+.s6-fcard.assert { border-color: #4b2f5c; background: #28222d; }
+.s6-fcard.tentative { color: #8f8f8f; background: #202020; font-weight: 520; }
+.s6-fcard .tagline { display: block; margin-top: 8px; font-size: 19px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2); }
+.s6-fcard.tentative .tagline { color: #6f6f6f; }
+.s6-algo { position: absolute; left: 50px; top: 90px; width: 560px; z-index: 2; }
+.s6-algo h4 { font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin-bottom: 18px; }
+.s6-chip {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+  padding: 20px 24px; border-radius: 16px; font-size: 28px; color: var(--ink);
+  background: #28222d; border: 1px solid #4b2f5c;
+}
+.s6-chip b { color: var(--accent-3); font-weight: 750; }
+.s6-verdict {
+  position: absolute; left: 50px; top: 540px; width: 560px; z-index: 2;
+  font-size: 58px; line-height: 1.08; font-weight: 780; letter-spacing: -0.035em;
+}
+.s6-verdict span { color: var(--accent-3); }
+.s6-verdict small { display: block; margin-top: 14px; font-size: 25px; font-weight: 500; letter-spacing: 0; color: var(--mute); }
+
+/* ---------- S7 ---------- */
+.s7-diagram { position: absolute; left: 0; top: 176px; width: 880px; height: 650px; }
+.s7-diagram svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s7-panel { position: absolute; left: 930px; top: 196px; width: 590px; }
+.s7-step {
+  display: flex; align-items: baseline; gap: 16px; padding: 13px 0;
+  border-bottom: 1px solid #2d2d2d; font-size: 29px; color: var(--soft);
+}
+.s7-step b { color: var(--accent-2); font-size: 21px; letter-spacing: 0.1em; min-width: 30px; }
+.s7-crisis {
+  margin-top: 26px; padding: 22px 26px; border-radius: 18px;
+  border: 1px solid #4a2d2d; background: #261e1e;
+}
+.s7-crisis b { display: block; font-size: 28px; color: #d18b8b; font-weight: 680; }
+.s7-crisis span { display: block; margin-top: 6px; font-size: 22px; color: #9c8b8b; }
+.s7-falsi { margin-top: 34px; }
+.s7-falsi-label { font-size: 21px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.s7-falsi-title { margin-top: 10px; font-size: 58px; line-height: 1.05; font-weight: 780; letter-spacing: -0.035em; }
+.s7-falsi-body { margin-top: 14px; font-size: 28px; line-height: 1.44; color: var(--soft); }
+.s7-falsi-quote { margin-top: 18px; font-size: 26px; line-height: 1.42; color: var(--accent-3); }
+.s7-cite { margin-top: 8px; font-size: 20px; color: var(--mute); }
+
+/* ---------- S8 ---------- */
+.s8a, .s8b { position: absolute; inset: 0; }
+.s8-bust { position: absolute; left: 30px; top: 176px; width: 500px; height: 620px; }
+.s8-bust svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s8-right { position: absolute; left: 620px; top: 210px; width: 900px; }
+.s8-line { font-size: 34px; line-height: 1.38; color: var(--soft); margin-bottom: 20px; }
+.s8-line strong { color: var(--ink); font-weight: 660; }
+.s8-quote { margin-top: 42px; padding-left: 34px; border-left: 4px solid var(--accent); }
+.s8-quote p { font-size: 66px; line-height: 1.08; font-weight: 760; letter-spacing: -0.04em; }
+.s8-quote small { display: block; margin-top: 16px; font-size: 22px; color: var(--mute); }
+.s8-note { margin-top: 38px; font-size: 29px; color: var(--soft); }
+.s8-cave { position: absolute; left: 0; top: 168px; width: 1520px; height: 540px; border-radius: 22px; overflow: hidden; border: 1px solid #303030; background: #141414; }
+.s8-cave svg { width: 100%; height: 100%; display: block; }
+.s8-caption { position: absolute; left: 0; top: 736px; width: 1520px; text-align: center; font-size: 40px; line-height: 1.26; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.s8-caption span { color: var(--accent-3); }
+
+/* ---------- S9 ---------- */
+.s9-sub { position: absolute; left: 0; top: 126px; font-size: 31px; color: var(--soft); }
+.s9-line { position: absolute; left: 0; top: 218px; width: 1520px; text-align: center; font-size: 40px; font-weight: 720; letter-spacing: -0.02em; }
+.s9-line span { color: var(--accent-3); }
+.s9-cards { position: absolute; left: 0; top: 308px; width: 1520px; height: 336px; display: flex; gap: 40px; perspective: 1200px; }
+.s9-card { width: 480px; height: 336px; position: relative; }
+.s9-face {
+  position: absolute; inset: 0; padding: 30px 34px; border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--line); backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s9-face.back { transform: rotateY(180deg); border-color: #58356d; background: #2a2130; }
+.s9-card.flip .s9-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.s9-card-label { font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.s9-card-num { font-size: 92px; line-height: 1; font-weight: 780; letter-spacing: -0.045em; }
+.s9-card-num.soft-num { color: var(--accent-2); }
+.s9-bar { width: 100%; height: 8px; border-radius: 99px; background: #343434; overflow: hidden; }
+.s9-bar i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #8529b0, #b96be2); transform-origin: 0 50%; }
+.s9-card-note { font-size: 21px; color: var(--mute); }
+.s9-caption { position: absolute; left: 0; top: 670px; width: 1520px; text-align: center; font-size: 23px; color: var(--mute); }
+.s9-bottom { position: absolute; left: 140px; top: 736px; width: 1240px; text-align: center; font-size: 38px; line-height: 1.26; font-weight: 700; letter-spacing: -0.02em; }
+.s9-bottom span { color: var(--accent-3); }
+
+/* ---------- S10 ---------- */
+.s10-world { position: absolute; left: 0; top: 206px; width: 1520px; height: 624px; display: flex; gap: 60px; }
+.s10-panel { width: 730px; height: 624px; padding: 30px 34px; }
+.s10-panel h3 { font-size: 34px; font-weight: 720; letter-spacing: -0.02em; }
+.s10-panel .p-sub { margin-top: 6px; font-size: 23px; color: var(--mute); }
+.s10-panel.p-expert { border-color: #4a3555; background: #231f27; }
+.s10-map { margin-top: 14px; width: 660px; height: 360px; }
+.s10-map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s10-megaphone { margin-top: 10px; width: 660px; height: 300px; }
+.s10-megaphone svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s10-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.s10-chip { padding: 9px 18px; border-radius: 999px; border: 1px solid #40304a; background: #2a2130; font-size: 23px; color: var(--soft); }
+.s10-unknown-label { font-size: 24px; fill: #c79be8; font-weight: 650; }
+
+/* ---------- S11 ---------- */
+.s11-head { position: absolute; left: 0; top: 0; width: 1520px; }
+.s11-rows { position: absolute; left: 0; top: 178px; width: 1520px; }
+.s11-row {
+  height: 102px; margin-bottom: 16px; padding: 0 28px; display: flex; align-items: center; gap: 24px;
+  background: #232323; border: 1px solid #353535; border-radius: 18px;
+}
+.s11-num {
+  width: 50px; height: 50px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid #6e3f86; color: var(--accent-3); font-size: 24px; font-weight: 700;
+}
+.s11-ico { width: 42px; height: 42px; flex: none; }
+.s11-ico svg { width: 100%; height: 100%; display: block; }
+.s11-row-main { display: flex; flex-direction: column; gap: 4px; }
+.s11-row-title { font-size: 33px; font-weight: 680; letter-spacing: -0.015em; }
+.s11-row-sub { font-size: 22px; color: var(--mute); }
+.s11-ring { position: absolute; left: 380px; top: 30px; width: 760px; height: 760px; }
+.s11-ring svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ---------- S12 ---------- */
+.s12-head {
+  position: absolute; left: 0; top: 64px; width: 1520px; text-align: center;
+  font-size: 66px; line-height: 1.12; font-weight: 770; letter-spacing: -0.035em;
+}
+.s12-head.small { font-size: 44px; font-weight: 640; color: var(--soft); }
+.s12-head .accent-soft { display: inline; }
+.s12-curve { position: absolute; left: 110px; top: 232px; width: 1300px; height: 600px; }
+.s12-curve svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.s12-horizon {
+  position: absolute; left: 160px; top: 790px; width: 1200px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(169, 95, 218, 0.7), transparent);
+  transform-origin: 50% 50%;
+}
+.s12-bye {
+  position: absolute; left: 0; top: 440px; width: 1520px; text-align: center;
+  font-size: 38px; color: var(--soft); letter-spacing: 0.01em;
+}
+/*CSS2*/
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="dunning-kruger" data-width="1920" data-height="1080" data-fps="60" data-duration="433">
+<div id="bg-grid"></div>
+<div id="wm" class="clip" data-start="0" data-duration="433" data-track-index="9">
+  <img src="assets/images/brand/rfl-wordmark.png" alt="RFL" />
+</div>
+<div id="progress" class="clip" data-start="0" data-duration="433" data-track-index="9">
+  <div id="progress-line"></div>
+</div>
+
+<section id="s1" class="scene clip" data-start="0" data-duration="32.54" data-track-index="1">
+  <div class="wrap" id="s1-wrap">
+    <div class="eyebrow" id="s1-eyebrow">RFL · Psikologi · Sains · Filsafat</div>
+    <div class="s1-left">
+      <div class="s1-kicker" id="s1-kicker">Pertanyaan pembuka</div>
+      <h1 class="s1-title">
+        <span id="s1-l1">Makin sedikit tahu,</span><br />
+        <span id="s1-l2" class="accent-soft">makin yakin?</span>
+      </h1>
+      <p class="s1-sub" id="s1-sub">Psikologi · Sains · Filsafat Ketidaktahuan</p>
+    </div>
+    <div class="s1-right">
+      <div class="s1-card" id="s1-card1" style="top: 0px">
+        <div class="s1-card-top">
+          <span class="s1-avatar"></span><span class="s1-user">komentar · 12</span>
+          <span class="s1-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </div>
+        <div class="s1-card-text">“Sudah jelas, tinggal baca sekali aja.”</div>
+      </div>
+      <div class="s1-card" id="s1-card2" style="top: 132px">
+        <div class="s1-card-top">
+          <span class="s1-avatar v2"></span><span class="s1-user">komentar · 48</span>
+          <span class="s1-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </div>
+        <div class="s1-card-text">“Percuma debat, saya pasti benar.”</div>
+      </div>
+      <div class="s1-card" id="s1-card3" style="top: 264px">
+        <div class="s1-card-top">
+          <span class="s1-avatar v3"></span><span class="s1-user">komentar · 7</span>
+          <span class="s1-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+        </div>
+        <div class="s1-card-text">“Saya paham semuanya, kok.”</div>
+      </div>
+      <div class="s1-mini" id="s1-mini">
+        <svg viewBox="0 0 576 276">
+          <line x1="42" y1="232" x2="556" y2="232" stroke="#4a4a4a" stroke-width="2" />
+          <line x1="42" y1="232" x2="42" y2="18" stroke="#4a4a4a" stroke-width="2" />
+          <line x1="42" y1="160" x2="556" y2="160" stroke="#303030" stroke-width="1" />
+          <line x1="42" y1="90" x2="556" y2="90" stroke="#303030" stroke-width="1" />
+          <text x="556" y="266" text-anchor="end" font-size="19" fill="#8b8b8b" font-family="Inter, sans-serif">pengetahuan →</text>
+          <text x="42" y="12" font-size="19" fill="#8b8b8b" font-family="Inter, sans-serif">keyakinan ↑</text>
+          <g id="s1-dot">
+            <circle id="s1-pulse" cx="300" cy="168" r="24" fill="none" stroke="#8529b0" stroke-width="2" />
+            <circle cx="300" cy="168" r="11" fill="#a95fda" />
+          </g>
+          <text id="s1-dot-label" x="126" y="42" font-size="19" fill="#c79be8" font-family="Inter, sans-serif">sedikit tahu · sangat yakin</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s2" class="scene clip" data-start="32.54" data-duration="36.14" data-track-index="1">
+  <div class="wrap" id="s2-wrap">
+    <div class="eyebrow" id="s2-eyebrow">Bukti ilmiah · 1999</div>
+    <h2 class="h2" id="s2-title">Kruger &amp; Dunning, 1999</h2>
+    <div class="sub s2-sub" id="s2-sub">Skor aktual vs perkiraan sendiri</div>
+    <div class="s2-chart" id="s2-chart">
+      <svg viewBox="0 0 880 550">
+        <line x1="90" y1="480" x2="850" y2="480" stroke="#4a4a4a" stroke-width="2" />
+        <line x1="90" y1="480" x2="90" y2="38" stroke="#4a4a4a" stroke-width="2" />
+        <line x1="90" y1="360" x2="850" y2="360" stroke="#2e2e2e" stroke-width="1" />
+        <line x1="90" y1="240" x2="850" y2="240" stroke="#2e2e2e" stroke-width="1" />
+        <line x1="90" y1="120" x2="850" y2="120" stroke="#2e2e2e" stroke-width="1" />
+        <line x1="280" y1="480" x2="280" y2="38" stroke="#2e2e2e" stroke-width="1" />
+        <line x1="470" y1="480" x2="470" y2="38" stroke="#2e2e2e" stroke-width="1" />
+        <line x1="660" y1="480" x2="660" y2="38" stroke="#2e2e2e" stroke-width="1" />
+        <line id="s2-diag" x1="90" y1="480" x2="840" y2="55" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="8 10" />
+        <text id="s2-diag-label" x="620" y="118" font-size="21" fill="#9a9a9a" font-family="Inter, sans-serif">kalau jujur</text>
+        <text x="102" y="28" font-size="21" fill="#bebebe" font-family="Inter, sans-serif">Perkiraan sendiri ↑</text>
+        <text x="848" y="522" text-anchor="end" font-size="21" fill="#bebebe" font-family="Inter, sans-serif">Skor aktual →</text>
+        <g id="s2-dots"></g>
+        <g id="s2-anno-left" opacity="0">
+          <circle cx="252" cy="132" r="132" fill="none" stroke="#8529b0" stroke-width="2" stroke-dasharray="6 8" />
+          <text x="252" y="296" text-anchor="middle" font-size="22" fill="#c79be8" font-family="Inter, sans-serif">merasa jauh di atas</text>
+        </g>
+        <g id="s2-anno-right" opacity="0">
+          <circle cx="720" cy="244" r="122" fill="none" stroke="#bebebe" stroke-width="1.5" stroke-dasharray="5 8" />
+          <text x="720" y="398" text-anchor="middle" font-size="22" fill="#bebebe" font-family="Inter, sans-serif">cenderung menaksir lebih rendah</text>
+        </g>
+      </svg>
+    </div>
+    <div class="s2-panel">
+      <div class="s2-method" id="s2-method">
+        <div class="s2-method-label">Cara penelitian</div>
+        <p>Peserta mengerjakan tes logika dan tata bahasa, lalu menaksir posisi kemampuannya sendiri.</p>
+        <hr />
+        <div class="s2-quote" id="s2-quote">“Unskilled and Unaware”<small>Judul paper asli · 1999</small></div>
+      </div>
+      <p class="s2-foot" id="s2-foot">*Ilustrasi pola konseptual — bukan angka skor asli penelitian.</p>
+    </div>
+  </div>
+</section>
+<section id="s3" class="scene clip" data-start="68.68" data-duration="31.20" data-track-index="1">
+  <div class="wrap" id="s3-wrap">
+    <div class="eyebrow" id="s3-eyebrow">Yang sering disalahpahami</div>
+    <h2 class="h2" id="s3-title">Bukan soal bodoh atau pintar</h2>
+    <div class="s3-diagram">
+      <svg viewBox="0 0 880 630">
+        <g id="s3-outer">
+          <circle cx="430" cy="310" r="270" fill="rgba(0,0,0,0.30)" stroke="#474747" stroke-width="2" stroke-dasharray="5 11" />
+          <text x="430" y="612" text-anchor="middle" font-size="23" fill="#8b8b8b" font-family="Inter, sans-serif">yang tidak kita ketahui</text>
+        </g>
+        <g id="s3-inner">
+          <circle cx="390" cy="322" r="184" fill="rgba(255,255,255,0.055)" stroke="#bebebe" stroke-width="2.5" />
+          <text x="390" y="318" text-anchor="middle" font-size="35" font-weight="700" fill="#ffffff" font-family="Inter, sans-serif">Yang kita tahu</text>
+          <text x="390" y="352" text-anchor="middle" font-size="21" fill="#9b9b9b" font-family="Inter, sans-serif">keterampilan · pengetahuan</text>
+        </g>
+        <g id="s3-measure">
+          <line x1="430" y1="40" x2="430" y2="138" stroke="#8529b0" stroke-width="2" stroke-dasharray="4 6" />
+          <line x1="420" y1="40" x2="440" y2="40" stroke="#a95fda" stroke-width="2" />
+          <line x1="420" y1="138" x2="440" y2="138" stroke="#a95fda" stroke-width="2" />
+          <text x="452" y="96" font-size="24" fill="#c79be8" font-family="Inter, sans-serif">?</text>
+        </g>
+        <line id="s3-link" x1="604" y1="226" x2="700" y2="160" stroke="#a95fda" stroke-width="2" stroke-dasharray="5 7" />
+      </svg>
+    </div>
+    <div class="s3-right">
+      <div id="s3-meta">
+        <div class="s3-meta-label">Yang diteliti</div>
+        <div class="s3-meta-title">Metakognisi</div>
+        <div class="s3-meta-body">Kemampuan kita menilai kemampuan kita sendiri.</div>
+      </div>
+      <div class="s3-statement" id="s3-aware">Untuk sadar kita salah, kita butuh kemampuan yang sama dengan kemampuan untuk benar.</div>
+      <div class="s3-statement accent-soft" id="s3-final" style="top: 640px">Kita tidak tahu bahwa kita tidak tahu.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="scene clip" data-start="99.88" data-duration="39.34" data-track-index="1">
+  <div class="wrap" id="s4-wrap">
+    <div class="eyebrow" id="s4-eyebrow">Mitos populer</div>
+    <h2 class="h2" id="s4-title">Kurva gunung stupid</h2>
+    <div class="s4-chart" id="s4-chart">
+      <svg viewBox="0 0 940 620">
+        <line x1="70" y1="560" x2="915" y2="560" stroke="#4a4a4a" stroke-width="2" />
+        <line x1="70" y1="560" x2="70" y2="32" stroke="#4a4a4a" stroke-width="2" />
+        <line x1="70" y1="440" x2="915" y2="440" stroke="#2d2d2d" stroke-width="1" />
+        <line x1="70" y1="320" x2="915" y2="320" stroke="#2d2d2d" stroke-width="1" />
+        <line x1="70" y1="200" x2="915" y2="200" stroke="#2d2d2d" stroke-width="1" />
+        <line x1="70" y1="80" x2="915" y2="80" stroke="#2d2d2d" stroke-width="1" />
+        <text x="82" y="26" font-size="23" fill="#bebebe" font-family="Inter, sans-serif">Kepercayaan diri ↑</text>
+        <text x="912" y="600" text-anchor="end" font-size="23" fill="#bebebe" font-family="Inter, sans-serif">Pengetahuan →</text>
+        <g id="s4-baseline">
+          <line x1="70" y1="96" x2="305" y2="96" stroke="#8b5aa6" stroke-width="2" stroke-dasharray="6 9" />
+          <text x="82" y="80" font-size="19" fill="#b08ec4" font-family="Inter, sans-serif">keyakinan tanpa dasar</text>
+        </g>
+        <path id="s4-p1" d="M 70 545 C 130 530 165 160 270 104" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+        <path id="s4-p2" d="M 270 104 C 350 86 370 240 450 445 C 486 520 532 530 585 488" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+        <path id="s4-p3" d="M 585 488 C 680 430 790 380 905 355" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+        <circle id="s4-peak-dot" cx="270" cy="104" r="10" fill="#a95fda" />
+        <circle id="s4-valley-dot" cx="511" cy="510" r="9" fill="#a95fda" />
+        <text id="s4-peak-label" x="302" y="86" font-size="25" font-weight="650" fill="#ffffff" font-family="Inter, sans-serif">Puncak: sedikit tahu, sangat yakin</text>
+        <text id="s4-valley-label" x="540" y="600" text-anchor="middle" font-size="24" fill="#bebebe" font-family="Inter, sans-serif">Lembah: ternyata rumit</text>
+      </svg>
+    </div>
+    <div class="s4-side">
+      <div class="s4-note" id="s4-lead" style="border-color:#3a3a3a">
+        <h3>Kurva populer</h3>
+        <p>Gambaran yang sering muncul di internet tentang kepercayaan diri versus pengetahuan.</p>
+      </div>
+      <div class="s4-note s4-warn" id="s4-warn">
+        <h3>Catatan penting</h3>
+        <p><strong>Ilustrasi populer</strong>, bukan kurva asli dari paper 1999.</p>
+      </div>
+      <div class="s4-note" id="s4-debate">
+        <h3>Debat ilmiah</h3>
+        <p>Sebagian polanya bisa dijelaskan oleh <strong>efek statistik</strong> (Gignac &amp; Zajenkowski, 2020) — dan sains tentang Dunning-Kruger pun terus dikoreksi.</p>
+      </div>
+      <div id="s4-tag">
+        <span class="pill"><span class="pill-dot"></span>Sains juga terus dikoreksi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s5" class="scene clip" data-start="139.22" data-duration="42.86" data-track-index="1">
+  <div class="wrap" id="s5-wrap">
+    <div class="eyebrow" id="s5-eyebrow">Psikologi · Bias</div>
+    <h2 class="h2" id="s5-title">Bukan satu bias saja</h2>
+    <div class="s5-svg">
+      <svg viewBox="0 0 1520 650">
+        <line id="s5-line1" x1="200" y1="140" x2="760" y2="340" stroke="#4a4a4a" stroke-width="2.5" />
+        <line id="s5-line2" x1="1320" y1="140" x2="760" y2="340" stroke="#4a4a4a" stroke-width="2.5" />
+        <line id="s5-line3" x1="200" y1="520" x2="760" y2="340" stroke="#4a4a4a" stroke-width="2.5" />
+        <line id="s5-line4" x1="1320" y1="520" x2="760" y2="340" stroke="#4a4a4a" stroke-width="2.5" />
+        <g id="s5-center">
+          <circle cx="760" cy="340" r="112" fill="#1d1d1d" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="8 10" />
+          <text id="s5-q" x="760" y="364" text-anchor="middle" font-size="64" fill="#6f6f6f" font-family="Inter, sans-serif">?</text>
+          <g id="s5-center-label">
+            <circle cx="760" cy="340" r="112" fill="#8529b0" stroke="#c79be8" stroke-width="2" />
+            <text x="760" y="331" text-anchor="middle" font-size="25" font-weight="750" fill="#ffffff" font-family="Inter, sans-serif">MERASA</text>
+            <text x="760" y="363" text-anchor="middle" font-size="25" font-weight="750" fill="#ffffff" font-family="Inter, sans-serif">PALING BENAR</text>
+          </g>
+        </g>
+        <g id="s5-n1">
+          <circle cx="200" cy="140" r="52" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="200" y="150" text-anchor="middle" font-size="24" font-weight="650" fill="#bebebe" font-family="Inter, sans-serif">01</text>
+          <text class="s5-node-label" x="276" y="134">Illusory superiority</text>
+          <text class="s5-node-sub" x="276" y="166">merasa lebih baik dari rata-rata</text>
+        </g>
+        <g id="s5-n2">
+          <circle cx="1320" cy="140" r="52" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="1320" y="150" text-anchor="middle" font-size="24" font-weight="650" fill="#bebebe" font-family="Inter, sans-serif">02</text>
+          <text class="s5-node-label" x="1244" y="134" text-anchor="end">Confirmation bias</text>
+          <text class="s5-node-sub" x="1244" y="166" text-anchor="end">mencari yang membenarkan keyakinan</text>
+        </g>
+        <g id="s5-n3">
+          <circle cx="200" cy="520" r="52" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="200" y="530" text-anchor="middle" font-size="24" font-weight="650" fill="#bebebe" font-family="Inter, sans-serif">03</text>
+          <text class="s5-node-label" x="276" y="514">Naive realism</text>
+          <text class="s5-node-sub" x="276" y="546">menganggap lihatannya = kenyataan</text>
+        </g>
+        <g id="s5-n4">
+          <circle cx="1320" cy="520" r="52" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="1320" y="530" text-anchor="middle" font-size="24" font-weight="650" fill="#bebebe" font-family="Inter, sans-serif">04</text>
+          <text class="s5-node-label" x="1244" y="514" text-anchor="end">Kebutuhan akan kepastian</text>
+          <text class="s5-node-sub" x="1244" y="546" text-anchor="end">otak tidak nyaman dengan ketidakpastian</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+<section id="s6" class="scene clip" data-start="182.08" data-duration="32.58" data-track-index="1">
+  <div class="wrap" id="s6-wrap">
+    <div class="eyebrow" id="s6-eyebrow">Otak &amp; media</div>
+    <h2 class="h2" id="s6-title">Otak menghemat energi</h2>
+    <div class="s6-left">
+      <p class="s6-lead" id="s6-l1"><strong>Dunia itu kompleks.</strong></p>
+      <p class="s6-lead" id="s6-l2">Informasinya <strong>banjir</strong>.</p>
+      <p class="s6-lead" id="s6-l3">Kita butuh <strong>jalan pintas</strong> untuk memutuskan cepat.</p>
+      <div class="s6-punch" id="s6-punch">Jalan pintas yang sama membuat kita gampang salah.</div>
+    </div>
+    <div class="s6-feed">
+      <div class="s6-feed-label" id="s6-feed-label">Lini masa</div>
+      <div class="s6-feed-label" id="s6-feed-label2">Feed media sosial</div>
+      <div class="s6-feed-line">
+        <svg viewBox="0 0 560 700">
+          <path d="M 10 600 C 60 570 80 520 130 536 S 200 440 255 460 S 320 320 385 342 S 460 190 550 120" fill="none" stroke="#8529b0" stroke-width="2.5" stroke-dasharray="6 8" />
+          <circle cx="550" cy="120" r="6" fill="#a95fda" />
+        </svg>
+      </div>
+      <div class="s6-fcard assert s6-old" id="f1" style="top: 70px">“Pasti benar, titik.”<span class="tagline">tegas · yakin</span></div>
+      <div class="s6-fcard tentative s6-old" id="f2" style="top: 198px">“Mungkin…”<span class="tagline">ragu · pelan</span></div>
+      <div class="s6-fcard assert s6-old" id="f3" style="top: 302px">“100% yakin!”<span class="tagline">paling lantang</span></div>
+      <div class="s6-fcard tentative s6-old" id="f4" style="top: 438px">“Belum tahu.”<span class="tagline">tenggelam</span></div>
+      <div class="s6-fcard assert s6-old" id="f5" style="top: 552px">“Gak perlu mikir lagi.”<span class="tagline">cepat · reaktif</span></div>
+      <div class="s6-algo" id="s6-algo">
+        <h4>Yang disorot algoritma</h4>
+        <div class="s6-chip" id="g1"><b>01</b><span>Konten yang tegas</span></div>
+        <div class="s6-chip" id="g2"><b>02</b><span>Yang bikin gemas</span></div>
+        <div class="s6-chip" id="g3"><b>03</b><span>Yang langsung memicu reaksi</span></div>
+      </div>
+      <div class="s6-verdict" id="s6-verdict">Keraguan <span>kurang laku.</span><small>Yang lantang dapat panggung.</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="s7" class="scene clip" data-start="214.66" data-duration="42.06" data-track-index="1">
+  <div class="wrap" id="s7-wrap">
+    <div class="eyebrow" id="s7-eyebrow">Sains</div>
+    <h2 class="h2" id="s7-title">Sains = cara mengoreksi diri</h2>
+    <div class="s7-diagram" id="s7-diagram">
+      <svg viewBox="0 0 880 650">
+        <defs>
+          <marker id="s7-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#7a7a7a" />
+          </marker>
+          <marker id="s7-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#a95fda" />
+          </marker>
+        </defs>
+        <path class="s7-arc" d="M 555 112 Q 700 118 735 250" fill="none" stroke="#7a7a7a" stroke-width="3" marker-end="url(#s7-arr)" />
+        <path class="s7-arc" d="M 705 342 Q 675 450 560 485" fill="none" stroke="#7a7a7a" stroke-width="3" marker-end="url(#s7-arr)" />
+        <path class="s7-arc" d="M 320 490 Q 170 470 150 350" fill="none" stroke="#7a7a7a" stroke-width="3" marker-end="url(#s7-arr)" />
+        <path class="s7-arc" d="M 150 252 Q 170 120 320 96" fill="none" stroke="#7a7a7a" stroke-width="3" marker-end="url(#s7-arr)" />
+        <g id="s7-nodes">
+          <rect id="s7-n-top" x="330" y="58" width="220" height="74" rx="37" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="440" y="104" text-anchor="middle" font-size="27" font-weight="650" fill="#ffffff" font-family="Inter, sans-serif">Hipotesis</text>
+          <rect id="s7-n-right" x="630" y="262" width="170" height="74" rx="37" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="715" y="308" text-anchor="middle" font-size="27" font-weight="650" fill="#ffffff" font-family="Inter, sans-serif">Uji</text>
+          <rect id="s7-n-bottom" x="330" y="466" width="220" height="74" rx="37" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="440" y="512" text-anchor="middle" font-size="25" font-weight="650" fill="#ffffff" font-family="Inter, sans-serif">Kritik terbuka</text>
+          <rect id="s7-n-left" x="80" y="262" width="180" height="74" rx="37" fill="#232323" stroke="#4d4d4d" stroke-width="2" />
+          <text x="170" y="308" text-anchor="middle" font-size="27" font-weight="650" fill="#ffffff" font-family="Inter, sans-serif">Revisi</text>
+        </g>
+        <g id="s7-core">
+          <text x="440" y="286" text-anchor="middle" font-size="40" font-weight="760" fill="#ffffff" font-family="Inter, sans-serif">Sains</text>
+          <text x="440" y="318" text-anchor="middle" font-size="21" fill="#8b8b8b" font-family="Inter, sans-serif">koreksi diri</text>
+        </g>
+        <g id="s7-failgroup">
+          <line x1="440" y1="540" x2="440" y2="574" stroke="#6f3a3a" stroke-width="2" stroke-dasharray="4 5" />
+          <rect x="250" y="574" width="380" height="52" rx="26" fill="#261e1e" stroke="#6f3a3a" stroke-width="2" />
+          <text x="440" y="608" text-anchor="middle" font-size="24" font-weight="650" fill="#d18b8b" font-family="Inter, sans-serif">Gagal / tidak replikasi</text>
+        </g>
+        <path id="s7-loop" d="M 250 600 Q 60 590 118 348" fill="none" stroke="#a95fda" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#s7-arr-p)" />
+      </svg>
+    </div>
+    <div class="s7-panel">
+      <div class="s7-step" id="s7-st1"><b>01</b><span>Hipotesis diuji dengan data.</span></div>
+      <div class="s7-step" id="s7-st2"><b>02</b><span>Hasil dibuka untuk dikritik.</span></div>
+      <div class="s7-step" id="s7-st3"><b>03</b><span>Dicoba ulang oleh orang lain.</span></div>
+      <div class="s7-crisis" id="s7-crisis"><b>Krisis replikasi</b><span>Terutama di psikologi — dan justru di situ kekuatannya.</span></div>
+      <div class="s7-falsi" id="s7-falsi">
+        <div class="s7-falsi-label">Karl Popper</div>
+        <div class="s7-falsi-title">Falsifiabilitas</div>
+        <div class="s7-falsi-body">Klaim ilmiah harus bisa dibuktikan salah.</div>
+        <div class="s7-falsi-quote" id="s7-quote">“Kalau tidak mungkin salah dalam kondisi apa pun, mungkin itu bukan ilmu — tapi keyakinan.”</div>
+        <div class="s7-cite" id="s7-cite">Parafrase sederhana konsep Popper.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="s8" class="scene clip" data-start="256.72" data-duration="43.52" data-track-index="1">
+  <div class="wrap" id="s8-wrap">
+    <div class="s8a" id="s8a">
+      <div class="eyebrow" id="s8a-eyebrow">Filsafat · Socrates</div>
+      <h2 class="h2" id="s8a-title">Socrates: sadar bahwa ia tidak tahu</h2>
+      <div class="s8-bust" id="s8-bust">
+        <svg viewBox="0 0 500 620">
+          <circle cx="250" cy="300" r="222" fill="rgba(255,255,255,0.022)" stroke="#2e2e2e" stroke-width="1.5" />
+          <path d="M 210 78 C 270 70 316 100 324 152 C 327 174 322 190 330 206 C 338 220 356 226 354 240 C 352 249 340 251 332 257 C 338 266 335 273 327 277 C 336 284 335 295 323 302 C 311 310 292 307 280 302 C 282 334 296 354 322 368 C 360 388 410 414 422 474 C 438 544 416 586 372 606 L 142 606 C 120 566 120 512 140 468 C 154 436 180 416 204 402 C 214 364 212 326 210 302 C 180 290 162 266 166 236 C 146 236 130 224 126 204 C 118 174 134 154 150 142 C 140 110 166 82 210 78 Z" fill="rgba(255,255,255,0.035)" stroke="#bebebe" stroke-width="3" stroke-linejoin="round" />
+          <path d="M 278 198 Q 302 186 326 198" fill="none" stroke="#bebebe" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 284 216 Q 300 206 316 215" fill="none" stroke="#bebebe" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 302 270 Q 314 277 325 267" fill="none" stroke="#bebebe" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 242 312 Q 266 352 252 394" fill="none" stroke="#8f8f8f" stroke-width="2" stroke-linecap="round" />
+          <path d="M 222 330 Q 238 374 226 412" fill="none" stroke="#8f8f8f" stroke-width="2" stroke-linecap="round" />
+          <path d="M 262 320 Q 286 356 274 398" fill="none" stroke="#8f8f8f" stroke-width="2" stroke-linecap="round" />
+          <path d="M 180 470 Q 252 502 342 462" fill="none" stroke="#767676" stroke-width="2" stroke-linecap="round" />
+          <path d="M 160 522 Q 260 558 382 512" fill="none" stroke="#767676" stroke-width="2" stroke-linecap="round" />
+          <text x="250" y="598" text-anchor="middle" font-size="19" fill="#767676" font-family="Inter, sans-serif" letter-spacing="2">SOCRATES · VIA PLATO</text>
+        </svg>
+      </div>
+      <div class="s8-right">
+        <p class="s8-line" id="s8-line1">Lewat tulisan Plato, ia dikenal karena satu <strong>paradoks</strong>.</p>
+        <p class="s8-line" id="s8-line2">Dianggap paling bijak — justru karena merasa tahu paling sedikit.</p>
+        <div class="s8-quote" id="s8-quote">
+          <p>“Aku hanya tahu bahwa aku tidak tahu.”</p>
+          <small id="s8-quote-src">Parafrase populer dari Apologia, karya Plato.</small>
+        </div>
+        <p class="s8-note" id="s8-note">Bukan malas belajar — justru sebaliknya: sadar tidak tahu mendorong untuk terus belajar.</p>
+      </div>
+    </div>
+    <div class="s8b" id="s8b">
+      <div class="eyebrow" id="s8b-eyebrow">Filsafat · Plato</div>
+      <h2 class="h2" id="s8b-title">Gua Plato: bayangan bukan seluruh kenyataan</h2>
+      <div class="s8-cave" id="s8-cave">
+        <svg viewBox="0 0 1520 540">
+          <defs>
+            <linearGradient id="s8-bg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#151515" />
+              <stop offset="70%" stop-color="#161514" />
+              <stop offset="100%" stop-color="#1e1a14" />
+            </linearGradient>
+            <radialGradient id="s8-fire" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e3a65c" stop-opacity="0.8" />
+              <stop offset="45%" stop-color="#b06a2c" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="s8-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#efe4c4" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#efe4c4" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g id="s8-scene">
+            <rect x="0" y="0" width="1520" height="540" fill="url(#s8-bg)" />
+            <path d="M 0 500 L 1520 500 L 1520 540 L 0 540 Z" fill="#111111" />
+            <path d="M 0 0 L 1520 0 L 1520 36 L 0 58 Z" fill="#101010" />
+            <rect x="40" y="70" width="520" height="360" rx="8" fill="#232323" stroke="#323232" stroke-width="2" />
+            <text x="64" y="102" font-size="19" fill="#767676" font-family="Inter, sans-serif" letter-spacing="3">DINDING GUA</text>
+            <g id="s8-shadows" fill="#0c0c0c">
+              <g id="s8-sh1">
+                <circle cx="180" cy="236" r="30" />
+                <path d="M 136 392 C 136 322 154 278 180 278 C 206 278 224 322 224 392 Z" />
+              </g>
+              <g id="s8-sh2">
+                <circle cx="330" cy="222" r="36" />
+                <path d="M 278 398 C 278 314 300 266 330 266 C 360 266 382 314 382 398 Z" />
+              </g>
+              <g id="s8-sh3">
+                <circle cx="468" cy="242" r="26" />
+                <path d="M 430 392 C 430 330 446 290 468 290 C 490 290 506 330 506 392 Z" />
+              </g>
+            </g>
+            <ellipse cx="760" cy="400" rx="150" ry="100" fill="url(#s8-fire)" />
+            <g id="s8-flame">
+              <path d="M 760 400 C 736 372 746 338 760 318 C 774 338 784 372 760 400 Z" fill="#d98f45" opacity="0.9" />
+              <path d="M 760 400 C 750 384 754 362 760 350 C 766 362 770 384 760 400 Z" fill="#f2c278" opacity="0.9" />
+            </g>
+            <line x1="690" y1="430" x2="830" y2="430" stroke="#4a3a2a" stroke-width="4" />
+            <ellipse cx="1460" cy="270" rx="190" ry="230" fill="url(#s8-glow)" id="s8-light-glow" />
+            <g id="s8-opening" transform="translate(1452 270)">
+              <rect x="-4" y="-190" width="8" height="380" rx="4" fill="#efe4c4" />
+            </g>
+            <text id="s8-light-label" x="1310" y="120" text-anchor="end" font-size="21" fill="#b8ad92" font-family="Inter, sans-serif" letter-spacing="3">CAHAYA</text>
+          </g>
+        </svg>
+      </div>
+      <div class="s8-caption" id="s8-caption">Kita pun sering begitu — bukan karena bodoh, tapi karena <span>belum pernah keluar dari gua.</span></div>
+    </div>
+  </div>
+</section>
+<section id="s9" class="scene clip" data-start="300.24" data-duration="33.36" data-track-index="1">
+  <div class="wrap" id="s9-wrap">
+    <div class="eyebrow" id="s9-eyebrow">Filsafat modern</div>
+    <h2 class="h2" id="s9-title">Fallibilism</h2>
+    <div class="s9-sub" id="s9-sub">Semua pengetahuan kita bisa keliru dan suatu saat perlu direvisi.</div>
+    <div class="s9-line" id="s9-line">Rendah hati <span>≠</span> tidak punya pendirian.</div>
+    <div class="s9-cards" id="s9-cards">
+      <div class="s9-card">
+        <div class="s9-face">
+          <div class="s9-card-label">Keyakinan A</div>
+          <div class="s9-card-num" style="position: relative"><span id="s9-a1">60%</span><span id="s9-a2" style="position: absolute; left: 0; top: 0; opacity: 0">85%</span></div>
+          <div class="s9-bar"><i id="s9-ba"></i></div>
+          <div class="s9-card-note">keyakinan awal</div>
+        </div>
+      </div>
+      <div class="s9-card flip" id="s9-cardB">
+        <div class="s9-inner" id="s9-innerB">
+          <div class="s9-face">
+            <div class="s9-card-label">Keyakinan B</div>
+            <div class="s9-card-num">80%</div>
+            <div class="s9-bar"><i style="transform: scaleX(0.8)"></i></div>
+            <div class="s9-card-note">keyakinan awal</div>
+          </div>
+          <div class="s9-face back">
+            <div class="s9-card-label">Keyakinan B</div>
+            <div class="s9-card-num soft-num">45%</div>
+            <div class="s9-bar"><i style="transform: scaleX(0.45)"></i></div>
+            <div class="s9-card-note">berubah arah</div>
+          </div>
+        </div>
+      </div>
+      <div class="s9-card">
+        <div class="s9-face">
+          <div class="s9-card-label">Keyakinan C</div>
+          <div class="s9-card-num" style="position: relative"><span id="s9-c1">95%</span><span id="s9-c2" style="position: absolute; left: 0; top: 0; opacity: 0">70%</span></div>
+          <div class="s9-bar"><i id="s9-bc"></i></div>
+          <div class="s9-card-note">keyakinan awal</div>
+        </div>
+      </div>
+    </div>
+    <div class="s9-caption" id="s9-caption">Diperbarui karena bukti — bukan dikosongkan.</div>
+    <div class="s9-bottom" id="s9-bottom">Yang benar-benar paham bukan yang paling banyak bicara, <span>tapi yang tahu batas pengetahuannya.</span></div>
+  </div>
+</section>
+
+<section id="s10" class="scene clip" data-start="333.60" data-duration="34.02" data-track-index="1">
+  <div class="wrap" id="s10-wrap">
+    <div class="eyebrow" id="s10-eyebrow">Keahlian</div>
+    <h2 class="h2" id="s10-title">Yakin ≠ kompeten</h2>
+    <div class="s10-world" id="s10-world">
+      <div class="card s10-panel p-expert" id="s10-expert">
+        <h3>Peta lengkap</h3>
+        <div class="p-sub">orang yang benar-benar paham — tahu batas pengetahuannya</div>
+        <div class="s10-map">
+          <svg viewBox="0 0 660 360">
+            <defs>
+              <pattern id="s10-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#a95fda" stroke-width="1.5" opacity="0.5" />
+              </pattern>
+            </defs>
+            <path d="M 24 292 C 100 224 148 126 256 146 C 326 160 364 92 452 112 C 532 130 588 84 636 52" fill="none" stroke="#8b8b8b" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 24 246 C 106 188 160 98 252 116 C 322 130 370 66 446 86 C 520 104 586 58 632 30" fill="none" stroke="#5a5a5a" stroke-width="1.5" />
+            <path d="M 30 332 C 130 290 190 230 300 250 C 380 264 438 210 530 222 C 580 228 612 206 636 190" fill="none" stroke="#5a5a5a" stroke-width="1.5" />
+            <path d="M 90 340 C 150 282 208 274 286 300 C 360 324 436 292 506 300" fill="none" stroke="#444444" stroke-width="1.5" />
+            <path d="M 360 26 C 388 80 430 108 486 120 C 530 130 560 158 574 198" fill="none" stroke="#444444" stroke-width="1.5" stroke-dasharray="5 7" />
+            <g fill="#bebebe">
+              <circle cx="100" cy="256" r="4" /><circle cx="256" cy="146" r="4" /><circle cx="452" cy="112" r="4" />
+              <circle cx="300" cy="250" r="4" /><circle cx="530" cy="222" r="4" />
+            </g>
+            <g id="s10-unknown1">
+              <ellipse cx="520" cy="286" rx="96" ry="52" fill="url(#s10-hatch)" stroke="#8529b0" stroke-width="2" stroke-dasharray="5 6" />
+              <text x="520" y="292" text-anchor="middle" class="s10-unknown-label" font-family="Inter, sans-serif">belum dipetakan</text>
+            </g>
+            <g id="s10-unknown2">
+              <ellipse cx="140" cy="74" rx="68" ry="36" fill="url(#s10-hatch)" stroke="#8529b0" stroke-width="2" stroke-dasharray="5 6" />
+              <text x="140" y="80" text-anchor="middle" class="s10-unknown-label" font-family="Inter, sans-serif">?</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="card s10-panel p-speaker" id="s10-speaker">
+        <h3>Suara paling lantang</h3>
+        <div class="p-sub">belum tentu paling kompeten</div>
+        <div class="s10-megaphone">
+          <svg viewBox="0 0 660 300">
+            <g id="s10-horn">
+              <polygon points="180,120 400,60 400,240 180,180" fill="#2a2130" stroke="#a95fda" stroke-width="3" stroke-linejoin="round" />
+              <rect x="148" y="122" width="38" height="56" rx="10" fill="#241f29" stroke="#a95fda" stroke-width="3" />
+              <rect x="222" y="184" width="30" height="54" rx="8" fill="#241f29" stroke="#a95fda" stroke-width="3" />
+              <g id="s10-empty-map">
+                <rect x="256" y="132" width="88" height="48" rx="7" fill="none" stroke="#8b6a9e" stroke-width="2" stroke-dasharray="4 5" />
+                <text x="300" y="164" text-anchor="middle" font-size="25" fill="#8b6a9e" font-family="Inter, sans-serif">?</text>
+              </g>
+            </g>
+            <path class="s10-wave" d="M 424 96 Q 492 150 424 204" fill="none" stroke="#c79be8" stroke-width="3" stroke-linecap="round" />
+            <path class="s10-wave" d="M 452 72 Q 550 150 452 228" fill="none" stroke="#c79be8" stroke-width="3" stroke-linecap="round" />
+            <path class="s10-wave" d="M 480 48 Q 608 150 480 252" fill="none" stroke="#c79be8" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="s10-chips">
+          <span class="s10-chip" id="s10-c1">grup chat</span>
+          <span class="s10-chip" id="s10-c2">debat politik</span>
+          <span class="s10-chip" id="s10-c3">diskusi kesehatan</span>
+          <span class="s10-chip" id="s10-c4">obrolan film</span>
+          <span class="s10-chip" id="s10-c5">sepak bola</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="s11" class="scene clip" data-start="367.62" data-duration="31.44" data-track-index="1">
+  <div class="wrap" id="s11-wrap">
+    <div class="s11-head" id="s11-head">
+      <div class="eyebrow" id="s11-eyebrow">Yang bisa kita lakukan</div>
+      <h2 class="h2" id="s11-title">Lima langkah kecil</h2>
+    </div>
+    <div class="s11-rows" id="s11-rows">
+      <div class="s11-row" id="s11-r1">
+        <div class="s11-num">1</div>
+        <div class="s11-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M 9.2 9 a 2.8 2.8 0 1 1 4.4 2.3 c-1 .7 -1.6 1.2 -1.6 2.4" /><circle cx="12" cy="17" r="0.8" fill="#bebebe" /></svg></div>
+        <div class="s11-row-main"><div class="s11-row-title">Apa bukti yang bisa mengubah pikiranku?</div><div class="s11-row-sub">sebelum mencari pembenaran</div></div>
+      </div>
+      <div class="s11-row" id="s11-r2">
+        <div class="s11-num">2</div>
+        <div class="s11-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M 15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z" /></svg></div>
+        <div class="s11-row-main"><div class="s11-row-title">Cari sudut pandang yang tidak nyaman</div><div class="s11-row-sub">bukan cuma yang membenarkan</div></div>
+      </div>
+      <div class="s11-row" id="s11-r3">
+        <div class="s11-num">3</div>
+        <div class="s11-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 4 4 h 9 l 7 7 -8 8 -8 -8 Z" /><circle cx="9" cy="9" r="1.2" fill="#bebebe" /></svg></div>
+        <div class="s11-row-main"><div class="s11-row-title">Labeli keyakinanmu</div><div class="s11-row-sub">misalnya: aku yakin 60%, bukan 100%</div></div>
+      </div>
+      <div class="s11-row" id="s11-r4">
+        <div class="s11-num">4</div>
+        <div class="s11-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 8 9 a 4 4 0 1 1 8 0 c 0 2.6 -2.4 3.4 -3.2 5.2 c -0.5 1.1 -0.8 1.8 -0.8 2.8" /><path d="M 9 18.5 c 0 1.6 1.3 2.5 2.8 2.5" /></svg></div>
+        <div class="s11-row-main"><div class="s11-row-title">Dengarkan sampai selesai</div><div class="s11-row-sub">sebelum langsung membantah</div></div>
+      </div>
+      <div class="s11-row" id="s11-r5">
+        <div class="s11-num">5</div>
+        <div class="s11-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 4 5 h 16 v 11 h -8 l -4 3 v -3 h -4 Z" /><circle cx="9" cy="10.5" r="0.8" fill="#bebebe" /><circle cx="12" cy="10.5" r="0.8" fill="#bebebe" /><circle cx="15" cy="10.5" r="0.8" fill="#bebebe" /></svg></div>
+        <div class="s11-row-main"><div class="s11-row-title">Berani bilang: aku belum tahu</div><div class="s11-row-sub">lalu: ayo kita cari tahu</div></div>
+      </div>
+    </div>
+    <div class="s11-ring" id="s11-ring">
+      <svg viewBox="0 0 760 760">
+        <circle id="s11-circle" cx="380" cy="380" r="170" fill="none" stroke="#a95fda" stroke-width="2.5" />
+        <circle class="s11-dot" cx="380" cy="210" r="9" fill="#a95fda" />
+        <circle class="s11-dot" cx="541.7" cy="327.5" r="9" fill="#a95fda" />
+        <circle class="s11-dot" cx="479.9" cy="517.5" r="9" fill="#a95fda" />
+        <circle class="s11-dot" cx="280.1" cy="517.5" r="9" fill="#a95fda" />
+        <circle class="s11-dot" cx="218.3" cy="327.5" r="9" fill="#a95fda" />
+        <text x="380" y="374" text-anchor="middle" font-size="54" font-weight="760" fill="#ffffff" font-family="Inter, sans-serif" letter-spacing="-1">Bukan</text>
+        <text x="380" y="432" text-anchor="middle" font-size="54" font-weight="760" fill="#c79be8" font-family="Inter, sans-serif" letter-spacing="-1">kelemahan.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="s12" class="scene clip" data-start="399.06" data-duration="33.94" data-track-index="1">
+  <div class="wrap" id="s12-wrap">
+    <div class="s12-head" id="s12-h1">Kenapa yang paling tidak paham<br /><span class="accent-soft">sering paling yakin?</span></div>
+    <div class="s12-head" id="s12-h2">Kita semua pernah <span class="accent-soft">di puncak itu.</span></div>
+    <div class="s12-head" id="s12-h3">Yang membedakan: mau turun <span class="accent-soft">dan belajar.</span></div>
+    <div class="s12-head" id="s12-h4">Di topik apa kamu pernah <span class="accent-soft">di puncak?</span></div>
+    <div class="s12-curve" id="s12-curve">
+      <svg viewBox="0 0 1000 560">
+        <line x1="80" y1="500" x2="950" y2="500" stroke="#3d3d3d" stroke-width="2" />
+        <line x1="80" y1="500" x2="80" y2="36" stroke="#3d3d3d" stroke-width="2" />
+        <text x="94" y="30" font-size="21" fill="#6f6f6f" font-family="Inter, sans-serif">Kepercayaan diri ↑</text>
+        <text x="946" y="540" text-anchor="end" font-size="21" fill="#6f6f6f" font-family="Inter, sans-serif">Pengetahuan →</text>
+        <path id="s12-path" d="M 80 475 C 150 460 180 130 290 95 C 380 80 400 200 480 380 C 510 440 555 455 615 420 C 720 370 820 320 930 300" fill="none" stroke="#d6d6d6" stroke-width="5" stroke-linecap="round" />
+        <circle id="s12-pulse1" cx="290" cy="95" r="30" fill="none" stroke="#a95fda" stroke-width="2" />
+        <circle id="s12-peak" cx="290" cy="95" r="13" fill="#a95fda" />
+        <circle id="s12-pulse2" cx="536" cy="436" r="26" fill="none" stroke="#a95fda" stroke-width="2" />
+        <circle id="s12-valley" cx="536" cy="436" r="11" fill="#a95fda" />
+      </svg>
+    </div>
+    <div class="s12-horizon" id="s12-horizon"></div>
+    <div class="s12-bye" id="s12-bye">Sampai jumpa di video berikutnya.</div>
+  </div>
+</section>
+<audio data-hf-media-start-basis="local" id="vo" class="clip" src="assets/audio/vo/dunning-kruger-vo-master.wav" data-start="0" data-duration="432.82" data-volume="1" data-track-index="2"></audio>
+<audio data-hf-media-start-basis="local" id="bgm" class="clip" src="assets/audio/bgm/dunning-kruger-bgm.mp3" data-start="0" data-duration="432.82" data-volume="1" data-track-index="3"></audio>
+<audio data-hf-media-start-basis="local" id="sfx1" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="0.6" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx2" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="1.15" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx3" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="5.15" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx4" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="8.75" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx5" class="clip" src="assets/audio/sfx/dk-sub.wav" data-start="16.7" data-duration="1.0" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx6" class="clip" src="assets/audio/sfx/dk-tick-hi.wav" data-start="17.2" data-duration="0.09" data-volume="1" data-track-index="5"></audio>
+<audio data-hf-media-start-basis="local" id="sfx7" class="clip" src="assets/audio/sfx/dk-plonk-soft.wav" data-start="19.2" data-duration="0.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx8" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="21.1" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx9" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="32.8" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx10" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="36.5" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx11" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="41.1" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx12" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="45.7" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx13" class="clip" src="assets/audio/sfx/dk-plonk.wav" data-start="50.55" data-duration="0.65" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx14" class="clip" src="assets/audio/sfx/dk-tick-hi.wav" data-start="55.55" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx15" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="64.05" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx16" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="69" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx17" class="clip" src="assets/audio/sfx/dk-scratch.wav" data-start="71.2" data-duration="0.42" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx18" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="77.95" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx19" class="clip" src="assets/audio/sfx/dk-plonk-soft.wav" data-start="85" data-duration="0.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx20" class="clip" src="assets/audio/sfx/dk-sub.wav" data-start="93.1" data-duration="1.0" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx21" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="100" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx22" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="101.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx23" class="clip" src="assets/audio/sfx/dk-plonk-soft.wav" data-start="104.1" data-duration="0.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx24" class="clip" src="assets/audio/sfx/dk-tick-hi.wav" data-start="110.3" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx25" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="118.3" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx26" class="clip" src="assets/audio/sfx/dk-scratch.wav" data-start="128" data-duration="0.42" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx27" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="133.9" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx28" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="139.4" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx29" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="147.6" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx30" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="157" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx31" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="164.6" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx32" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="173.6" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx33" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="175.4" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx34" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="183.1" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx35" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="187.6" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx36" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="194.1" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx37" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="201" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx38" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="205" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx39" class="clip" src="assets/audio/sfx/dk-tick-hi.wav" data-start="211.6" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx40" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="214.9" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx41" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="217.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx42" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="219.3" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx43" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="222.1" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx44" class="clip" src="assets/audio/sfx/dk-error.wav" data-start="234.8" data-duration="1.0" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx45" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="240.2" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx46" class="clip" src="assets/audio/sfx/dk-plonk.wav" data-start="243.8" data-duration="0.65" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx47" class="clip" src="assets/audio/sfx/dk-tick-hi.wav" data-start="249.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx48" class="clip" src="assets/audio/sfx/dk-sub.wav" data-start="256.9" data-duration="1.0" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx49" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="261" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx50" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="265.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx51" class="clip" src="assets/audio/sfx/dk-plonk-soft.wav" data-start="272.9" data-duration="0.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx52" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="284.1" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx53" class="clip" src="assets/audio/sfx/dk-sub.wav" data-start="285.4" data-duration="1.0" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx54" class="clip" src="assets/audio/sfx/dk-shimmer.wav" data-start="291.4" data-duration="1.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx55" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="295.2" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx56" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="300.9" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx57" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="311.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx58" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="311.6" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx59" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="312" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx60" class="clip" src="assets/audio/sfx/dk-flip.wav" data-start="322.8" data-duration="0.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx61" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="326.4" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx62" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="333.9" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx63" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="337.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx64" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="342.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx65" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="345.9" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx66" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="355.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx67" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="356.5" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx68" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="357.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx69" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="358.9" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx70" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="359.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx71" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="367.9" data-duration="0.75" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx72" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="369.9" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx73" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="374.9" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx74" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="380.2" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx75" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="386.1" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx76" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="392.8" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx77" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="397.3" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx78" class="clip" src="assets/audio/sfx/dk-whoosh.wav" data-start="399.3" data-duration="0.75" data-volume="1" data-track-index="5"></audio>
+<audio data-hf-media-start-basis="local" id="sfx79" class="clip" src="assets/audio/sfx/dk-sub.wav" data-start="399.4" data-duration="1.0" data-volume="1" data-track-index="6"></audio>
+<audio data-hf-media-start-basis="local" id="sfx80" class="clip" src="assets/audio/sfx/dk-plonk-soft.wav" data-start="409.2" data-duration="0.5" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx81" class="clip" src="assets/audio/sfx/dk-tick.wav" data-start="415" data-duration="0.09" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx82" class="clip" src="assets/audio/sfx/dk-chord.wav" data-start="421.9" data-duration="3.2" data-volume="1" data-track-index="4"></audio>
+<audio data-hf-media-start-basis="local" id="sfx83" class="clip" src="assets/audio/sfx/dk-blip.wav" data-start="431.2" data-duration="0.24" data-volume="1" data-track-index="4"></audio>
+</div>
+<script>
+/* ---------- init ---------- */
+const S = [0, 32.54, 68.68, 99.88, 139.22, 182.08, 214.66, 256.72, 300.24, 333.60, 367.62, 399.06];
+
+function prepDraw(sel) {
+  document.querySelectorAll(sel).forEach((el) => {
+    const L = el.getTotalLength();
+    el.style.strokeDasharray = L;
+    el.style.strokeDashoffset = L;
+  });
+}
+prepDraw("#s4-p1, #s4-p2, #s4-p3, #s7-loop, .s7-arc, #s11-circle");
+document.getElementById("s9-ba").style.transformOrigin = "0 50%";
+document.getElementById("s9-ba").style.transform = "scaleX(0.6)";
+document.getElementById("s9-bc").style.transformOrigin = "0 50%";
+document.getElementById("s9-bc").style.transform = "scaleX(0.95)";
+
+/* scatter S2: ilustrasi pola, koordinat ternormalisasi 0..1 */
+const dotData = [
+  [0.08, 0.88, "s2-left"], [0.12, 0.72, "s2-left"], [0.16, 0.94, "s2-left"],
+  [0.20, 0.64, "s2-left"], [0.24, 0.82, "s2-left"], [0.27, 0.58, "s2-left"],
+  [0.31, 0.78, "s2-left"], [0.14, 0.60, "s2-left"], [0.22, 0.90, "s2-left"],
+  [0.30, 0.42, "s2-mid"], [0.36, 0.32, "s2-mid"], [0.40, 0.34, "s2-mid"],
+  [0.42, 0.50, "s2-mid"], [0.48, 0.40, "s2-mid"], [0.52, 0.46, "s2-mid"],
+  [0.54, 0.62, "s2-mid"], [0.58, 0.44, "s2-mid"], [0.60, 0.52, "s2-mid"],
+  [0.66, 0.72, "s2-mid"], [0.70, 0.62, "s2-mid"],
+  [0.72, 0.68, "s2-right"], [0.76, 0.52, "s2-right"], [0.80, 0.62, "s2-right"],
+  [0.84, 0.46, "s2-right"], [0.88, 0.58, "s2-right"], [0.92, 0.50, "s2-right"],
+  [0.95, 0.64, "s2-right"]
+];
+const dotsGroup = document.getElementById("s2-dots");
+dotData
+  .slice()
+  .sort((a, b) => a[0] - b[0])
+  .forEach(([x, y, cls]) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", (90 + x * 750).toFixed(1));
+    c.setAttribute("cy", (480 - y * 430).toFixed(1));
+    c.setAttribute("r", "8.5");
+    c.setAttribute("fill", "#8f8f8f");
+    c.setAttribute("class", "s2-dot " + cls);
+    dotsGroup.appendChild(c);
+  });
+
+const tl = gsap.timeline({ paused: true });
+
+function show(sel, t, dur = 0.55, y = 20) {
+  tl.fromTo(sel, { opacity: 0, y: y }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, t);
+}
+function hide(sel, t, dur = 0.4) {
+  tl.to(sel, { opacity: 0, duration: dur, ease: "power1.in" }, t);
+}
+
+tl.fromTo("#progress-line", { scaleX: 0 }, { scaleX: 1, duration: 433, ease: "none" }, 0);
+
+/* ---------- S1 ---------- */
+show("#s1-eyebrow", 0.2, 0.5, 10);
+show("#s1-kicker", 0.45, 0.5, 14);
+show("#s1-l1", 0.75, 0.7, 30);
+show("#s1-l2", 1.2, 0.7, 30);
+tl.fromTo("#s1-card1", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, 1.4);
+tl.fromTo("#s1-card2", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, 5.0);
+tl.fromTo("#s1-card3", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, 8.6);
+tl.to(["#s1-card1", "#s1-card2", "#s1-card3"], { opacity: 0.32, scale: 0.985, duration: 0.7, ease: "power2.inOut" }, 16.7);
+show("#s1-mini", 16.4, 0.6, 18);
+show("#s1-sub", 21.1, 0.6, 18);
+tl.fromTo("#s1-dot", { x: 0, y: 0 }, { x: -172, y: -116, duration: 2.2, ease: "power3.out" }, 17.2);
+tl.set("#s1-dot-label", { opacity: 0 }, 0);
+show("#s1-dot-label", 19.0, 0.5, 6);
+tl.fromTo("#s1-pulse", { scale: 0.9, opacity: 0.7, transformOrigin: "50% 50%" }, { scale: 1.75, opacity: 0, duration: 1.1, repeat: 8, ease: "power1.out" }, 19.2);
+hide("#s1-wrap", 32.05, 0.45);
+
+/* ---------- S2 ---------- */
+show("#s2-eyebrow", 32.8, 0.5, 10);
+show("#s2-title", 33.0, 0.6, 26);
+show("#s2-sub", 33.5, 0.5, 16);
+show("#s2-chart", 33.2, 0.7, 20);
+tl.fromTo(".s2-dot", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.42, ease: "back.out(1.7)" }, S[1] + 3.6);
+tl.fromTo("#s2-method", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, S[1] + 6.0);
+tl.set("#s2-quote", { opacity: 0 }, 0);
+tl.fromTo("#s2-diag", { opacity: 0 }, { opacity: 1, duration: 0.8 }, S[1] + 11.5);
+show("#s2-diag-label", S[1] + 12.1, 0.5, 6);
+show("#s2-foot", S[1] + 13.5, 0.5, 10);
+tl.to(".s2-left", { fill: "#a95fda", scale: 1.2, transformOrigin: "50% 50%", duration: 0.4, stagger: 0.04, ease: "power2.out" }, S[1] + 18.0);
+tl.fromTo("#s2-anno-left", { opacity: 0 }, { opacity: 1, duration: 0.6 }, S[1] + 18.2);
+tl.to(".s2-right", { fill: "#ffffff", scale: 1.15, transformOrigin: "50% 50%", duration: 0.4, stagger: 0.05 }, S[1] + 23.0);
+tl.fromTo("#s2-anno-right", { opacity: 0 }, { opacity: 1, duration: 0.6 }, S[1] + 23.2);
+tl.to("#s2-quote", { opacity: 1, duration: 0.55, ease: "power2.out" }, S[1] + 31.3);
+hide("#s2-wrap", S[2] - 0.45, 0.4);
+
+/* ---------- S3 ---------- */
+show("#s3-eyebrow", S[2] + 0.2, 0.5, 10);
+show("#s3-title", S[2] + 0.45, 0.6, 26);
+tl.fromTo("#s3-outer", { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, S[2] + 1.1);
+tl.fromTo("#s3-inner", { opacity: 0, scale: 0.82, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, S[2] + 2.6);
+tl.fromTo("#s3-measure", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[2] + 4.0);
+show("#s3-meta", S[2] + 9.2, 0.55, 20);
+tl.fromTo("#s3-link", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[2] + 9.5);
+show("#s3-aware", S[2] + 16.0, 0.55, 20);
+show("#s3-final", S[2] + 24.2, 0.6, 24);
+hide("#s3-wrap", S[3] - 0.45, 0.4);
+
+/* ---------- S4 ---------- */
+show("#s4-eyebrow", S[3] + 0.2, 0.5, 10);
+show("#s4-title", S[3] + 0.4, 0.6, 26);
+tl.fromTo("#s4-chart", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S[3] + 0.8);
+tl.fromTo("#s4-baseline", { opacity: 0 }, { opacity: 1, duration: 0.6 }, S[3] + 0.9);
+tl.to("#s4-p1", { strokeDashoffset: 0, duration: 3.2, ease: "power2.out" }, S[3] + 1.0);
+tl.fromTo("#s4-peak-dot", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, S[3] + 4.1);
+show("#s4-peak-label", S[3] + 4.0, 0.5, 8);
+tl.to("#s4-p2", { strokeDashoffset: 0, duration: 4.4, ease: "power2.inOut" }, S[3] + 6.0);
+tl.fromTo("#s4-valley-dot", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, S[3] + 10.5);
+show("#s4-valley-label", S[3] + 10.6, 0.5, 8);
+tl.to("#s4-p3", { strokeDashoffset: 0, duration: 4.6, ease: "power1.inOut" }, S[3] + 11.0);
+show("#s4-lead", S[3] + 1.0, 0.55, 20);
+hide("#s4-lead", S[3] + 17.1, 0.4);
+show("#s4-warn", S[3] + 18.3, 0.55, 20);
+show("#s4-debate", S[3] + 28.2, 0.55, 20);
+show("#s4-tag", S[3] + 34.0, 0.5, 14);
+hide("#s4-wrap", S[4] - 0.45, 0.4);
+/* ---------- S5 ---------- */
+show("#s5-eyebrow", S[4] + 0.2, 0.5, 10);
+show("#s5-title", S[4] + 0.4, 0.6, 26);
+tl.fromTo("#s5-center", { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, S[4] + 1.0);
+tl.set("#s5-center-label", { opacity: 0 }, 0);
+const s5nodes = [
+  { g: "#s5-n1", line: "#s5-line1", t: 8.4, dx: -18 },
+  { g: "#s5-n2", line: "#s5-line2", t: 17.7, dx: 18 },
+  { g: "#s5-n3", line: "#s5-line3", t: 25.4, dx: -18 },
+  { g: "#s5-n4", line: "#s5-line4", t: 34.2, dx: 18 }
+];
+s5nodes.forEach((n) => {
+  tl.fromTo(n.line, { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[4] + n.t);
+  tl.fromTo(n.g, { opacity: 0, x: n.dx }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, S[4] + n.t + 0.1);
+});
+tl.to(["#s5-line1", "#s5-line2", "#s5-line3", "#s5-line4"], { stroke: "#a95fda", opacity: 0.95, duration: 0.5, stagger: 0.06 }, S[4] + 36.0);
+tl.to("#s5-q", { opacity: 0, duration: 0.3 }, S[4] + 36.0);
+tl.fromTo("#s5-center-label", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, S[4] + 36.1);
+hide("#s5-wrap", S[5] - 0.45, 0.4);
+
+/* ---------- S6 ---------- */
+show("#s6-eyebrow", S[5] + 0.2, 0.5, 10);
+show("#s6-title", S[5] + 0.4, 0.6, 26);
+show("#s6-l1", S[5] + 5.6, 0.5, 18);
+show("#s6-l2", S[5] + 7.0, 0.5, 18);
+show("#s6-l3", S[5] + 10.1, 0.5, 18);
+show("#s6-punch", S[5] + 13.1, 0.6, 22);
+show("#s6-feed-label", S[5] + 0.5, 0.4, 8);
+tl.to("#s6-feed-label", { opacity: 0, duration: 0.3 }, S[5] + 18.5);
+tl.fromTo("#s6-feed-label2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, S[5] + 18.6);
+tl.fromTo("#f1", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1.03, duration: 0.55, ease: "power2.out" }, S[5] + 0.95);
+tl.fromTo("#f2", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 0.9, y: 0, scale: 1, duration: 0.5 }, S[5] + 3.3);
+tl.fromTo("#f3", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: -14, scale: 1.06, duration: 0.55, ease: "back.out(1.4)" }, S[5] + 5.3);
+tl.fromTo("#f4", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 0.85, y: 0, scale: 1, duration: 0.5 }, S[5] + 7.8);
+tl.fromTo("#f5", { opacity: 0, y: 46, scale: 0.94 }, { opacity: 1, y: -24, scale: 1.04, duration: 0.55, ease: "power2.out" }, S[5] + 10.4);
+tl.to("#f2", { scale: 0.84, y: 44, opacity: 0.22, duration: 1.2, ease: "power1.inOut" }, S[5] + 5.2);
+tl.to("#f4", { scale: 0.8, y: 48, opacity: 0.2, duration: 1.1, ease: "power1.inOut" }, S[5] + 9.8);
+tl.to(".s6-old", { opacity: 0, duration: 0.45, stagger: 0.05, ease: "power1.in" }, S[5] + 18.2);
+show("#s6-algo h4", S[5] + 18.9, 0.45, 10);
+tl.fromTo("#g1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, S[5] + 22.7);
+tl.fromTo("#g2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, S[5] + 24.8);
+tl.fromTo("#g3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, S[5] + 26.5);
+show("#s6-verdict", S[5] + 29.4, 0.6, 24);
+hide("#s6-wrap", S[6] - 0.45, 0.4);
+
+/* ---------- S7 ---------- */
+show("#s7-eyebrow", S[6] + 0.2, 0.5, 10);
+show("#s7-title", S[6] + 0.4, 0.6, 26);
+tl.fromTo("#s7-diagram", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, S[6] + 0.9);
+tl.fromTo("#s7-nodes", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[6] + 1.0);
+tl.fromTo("#s7-core", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[6] + 1.2);
+tl.fromTo(".s7-arc", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.45 }, S[6] + 1.35);
+tl.to(".s7-arc", { strokeDashoffset: 0, duration: 1.0, ease: "power2.out", stagger: 0.45 }, S[6] + 1.35);
+show("#s7-st1", S[6] + 2.5, 0.45, 14);
+show("#s7-st2", S[6] + 4.8, 0.45, 14);
+show("#s7-st3", S[6] + 7.6, 0.45, 14);
+show("#s7-crisis", S[6] + 14.0, 0.5, 16);
+tl.fromTo("#s7-failgroup", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[6] + 20.0);
+tl.to("#s7-n-bottom", { stroke: "#a95fda", duration: 0.4 }, S[6] + 20.0);
+tl.fromTo("#s7-loop", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S[6] + 25.1);
+tl.to("#s7-loop", { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" }, S[6] + 25.2);
+tl.to("#s7-n-left", { stroke: "#a95fda", duration: 0.4 }, S[6] + 25.4);
+show("#s7-falsi", S[6] + 29.0, 0.55, 18);
+show("#s7-quote", S[6] + 34.4, 0.55, 14);
+show("#s7-cite", S[6] + 36.0, 0.4, 8);
+hide("#s7-wrap", S[7] - 0.45, 0.4);
+
+/* ---------- S8 ---------- */
+show("#s8a-eyebrow", S[7] + 0.2, 0.5, 10);
+show("#s8a-title", S[7] + 0.45, 0.6, 26);
+tl.fromTo("#s8-bust", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, S[7] + 1.0);
+show("#s8-line1", S[7] + 4.2, 0.55, 18);
+show("#s8-line2", S[7] + 8.9, 0.55, 18);
+show("#s8-quote", S[7] + 16.0, 0.65, 22);
+tl.fromTo("#s8-quote-src", { opacity: 0 }, { opacity: 1, duration: 0.45 }, S[7] + 18.6);
+show("#s8-note", S[7] + 23.2, 0.55, 18);
+hide("#s8a", S[7] + 27.0, 0.55);
+tl.fromTo("#s8b", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, S[7] + 27.8);
+show("#s8b-eyebrow", S[7] + 28.1, 0.5, 12);
+show("#s8b-title", S[7] + 28.3, 0.55, 18);
+tl.fromTo("#s8-cave", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, S[7] + 28.4);
+tl.fromTo("#s8-scene", { scale: 1.06, transformOrigin: "50% 50%" }, { scale: 0.97, duration: 15, ease: "none" }, S[7] + 28.3);
+tl.fromTo("#s8-sh1", { x: -10 }, { x: 40, duration: 15, ease: "none" }, S[7] + 28.5);
+tl.fromTo("#s8-sh2", { x: -10 }, { x: 35, duration: 15, ease: "none" }, S[7] + 28.5);
+tl.fromTo("#s8-sh3", { x: -8 }, { x: 22, duration: 15, ease: "none" }, S[7] + 28.5);
+tl.fromTo("#s8-flame", { scale: 0.94, transformOrigin: "50% 100%" }, { scale: 1.06, duration: 0.5, repeat: 14, yoyo: true, ease: "sine.inOut" }, S[7] + 28.4);
+tl.fromTo("#s8-light-glow", { opacity: 0 }, { opacity: 1, duration: 1.5 }, S[7] + 34.5);
+tl.fromTo("#s8-opening", { scaleX: 1 }, { scaleX: 15, duration: 2.2, ease: "power2.out" }, S[7] + 34.6);
+tl.fromTo("#s8-light-label", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[7] + 35.6);
+show("#s8-caption", S[7] + 38.2, 0.6, 22);
+hide("#s8-wrap", S[8] - 0.5, 0.4);
+/* ---------- S9 ---------- */
+show("#s9-eyebrow", S[8] + 0.2, 0.5, 10);
+show("#s9-title", S[8] + 0.45, 0.6, 26);
+show("#s9-sub", S[8] + 4.3, 0.6, 18);
+show("#s9-line", S[8] + 9.3, 0.6, 18);
+tl.fromTo("#s9-cards", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, S[8] + 11.0);
+tl.to("#s9-a1", { opacity: 0, duration: 0.35 }, S[8] + 22.2);
+tl.to("#s9-a2", { opacity: 1, duration: 0.35 }, S[8] + 22.3);
+tl.to("#s9-ba", { scaleX: 0.85, duration: 0.7, ease: "power2.inOut" }, S[8] + 22.2);
+tl.to("#s9-c1", { opacity: 0, duration: 0.35 }, S[8] + 22.2);
+tl.to("#s9-c2", { opacity: 1, duration: 0.35 }, S[8] + 22.3);
+tl.to("#s9-bc", { scaleX: 0.7, duration: 0.7, ease: "power2.inOut" }, S[8] + 22.2);
+tl.to("#s9-innerB", { rotationY: 180, duration: 0.8, ease: "power2.inOut" }, S[8] + 22.3);
+show("#s9-caption", S[8] + 22.9, 0.5, 10);
+show("#s9-bottom", S[8] + 25.8, 0.6, 18);
+hide("#s9-wrap", S[9] - 0.45, 0.4);
+
+/* ---------- S10 ---------- */
+show("#s10-eyebrow", S[9] + 0.2, 0.5, 10);
+show("#s10-title", S[9] + 0.4, 0.6, 26);
+tl.fromTo("#s10-world", { opacity: 0, x: -40 }, { opacity: 1, x: -40, duration: 0.6, ease: "power2.out" }, S[9] + 0.8);
+tl.fromTo("#s10-expert", { opacity: 0.5 }, { opacity: 0.5, duration: 0.01 }, S[9] + 0.8);
+tl.to("#s10-world", { x: 40, duration: 1.2, ease: "power2.inOut" }, S[9] + 4.2);
+tl.to("#s10-expert", { opacity: 1, duration: 0.8 }, S[9] + 4.2);
+tl.to("#s10-speaker", { opacity: 0.72, duration: 0.8 }, S[9] + 4.2);
+tl.fromTo("#s10-unknown1", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[9] + 9.0);
+tl.fromTo("#s10-unknown2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S[9] + 9.3);
+tl.to(["#s10-unknown1 ellipse", "#s10-unknown2 ellipse"], { stroke: "#c79be8", duration: 0.4 }, S[9] + 9.0);
+tl.fromTo(".s10-wave", { opacity: 0.12 }, { opacity: 1, duration: 0.45, stagger: 0.12, repeat: 4, yoyo: true, ease: "sine.inOut" }, S[9] + 11.9);
+show("#s10-c1", S[9] + 21.4, 0.4, 12);
+show("#s10-c2", S[9] + 22.7, 0.4, 12);
+show("#s10-c3", S[9] + 24.0, 0.4, 12);
+show("#s10-c4", S[9] + 25.1, 0.4, 12);
+show("#s10-c5", S[9] + 26.0, 0.4, 12);
+hide("#s10-wrap", S[10] - 0.45, 0.4);
+
+/* ---------- S11 ---------- */
+show("#s11-eyebrow", S[10] + 0.2, 0.5, 10);
+show("#s11-title", S[10] + 0.4, 0.6, 26);
+show("#s11-r1", S[10] + 2.2, 0.45, 18);
+show("#s11-r2", S[10] + 7.2, 0.45, 18);
+show("#s11-r3", S[10] + 12.4, 0.45, 18);
+show("#s11-r4", S[10] + 18.3, 0.45, 18);
+show("#s11-r5", S[10] + 25.0, 0.45, 18);
+tl.set("#s11-ring", { opacity: 0 }, 0);
+tl.to(["#s11-head", "#s11-rows"], { opacity: 0, duration: 0.5, ease: "power1.in" }, S[10] + 29.45);
+tl.to("#s11-ring", { opacity: 1, duration: 0.5 }, S[10] + 29.65);
+tl.to("#s11-circle", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, S[10] + 29.7);
+tl.fromTo(".s11-dot", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.12, ease: "back.out(2)" }, S[10] + 29.9);
+hide("#s11-wrap", S[11] - 0.45, 0.4);
+
+/* ---------- S12 ---------- */
+tl.fromTo("#s12-curve", { opacity: 0, scale: 1.32, transformOrigin: "50% 55%" }, { opacity: 1, scale: 1, duration: 4.2, ease: "power2.out" }, S[11] + 0.7);
+show("#s12-h1", S[11] + 1.0, 0.7, 24);
+tl.to("#s12-h1", { opacity: 0, y: -16, duration: 0.45 }, S[11] + 9.1);
+show("#s12-h2", S[11] + 10.0, 0.65, 22);
+tl.to("#s12-h2", { opacity: 0, duration: 0.45 }, S[11] + 15.5);
+show("#s12-h3", S[11] + 15.9, 0.65, 22);
+tl.to("#s12-h3", { opacity: 0, duration: 0.45 }, S[11] + 22.3);
+show("#s12-h4", S[11] + 22.8, 0.7, 26);
+tl.to("#s12-curve", { scale: 0.9, duration: 1.2, ease: "power2.inOut" }, S[11] + 22.7);
+tl.fromTo("#s12-pulse1", { scale: 0.7, opacity: 0.85, transformOrigin: "50% 50%" }, { scale: 1.9, opacity: 0, duration: 1.6, repeat: 8, ease: "power1.out" }, S[11] + 1.2);
+tl.fromTo("#s12-pulse2", { scale: 0.7, opacity: 0.85, transformOrigin: "50% 50%" }, { scale: 1.9, opacity: 0, duration: 1.6, repeat: 7, ease: "power1.out" }, S[11] + 2.0);
+tl.fromTo("#s12-horizon", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 2.6, ease: "power2.out" }, S[11] + 8.4);
+tl.to(["#s12-h4", "#s12-curve", "#s12-horizon"], { opacity: 0.12, duration: 0.7, ease: "power1.inOut" }, S[11] + 31.2);
+tl.set("#s12-bye", { opacity: 0 }, 0);
+tl.to("#s12-bye", { opacity: 1, duration: 0.6, ease: "power2.out" }, S[11] + 31.85);
+
+window.__timelines["dunning-kruger"] = tl;
+</script>
+</body>
+</html>
